@@ -14,7 +14,7 @@ struct RA2WrapperApp: App {
 }
 
 struct GameWebView: UIViewRepresentable {
-    // ដូរ YOUR_USERNAME ទៅជាឈ្មោះគណនី GitHub របស់អ្នក
+    // Justicemediateam1
     let hudScriptURL = "https://raw.githubusercontent.com/YOUR_USERNAME/ra2-app/main/hud.js"
     let gameURL = URL(string: "https://game.chronodivide.com")!
 
