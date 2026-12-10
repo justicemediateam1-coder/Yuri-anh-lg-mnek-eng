@@ -1,383 +1,304 @@
+// ==UserScript==
+// @name         Chrono Divide Pro HUD v9.2 (Base System + Instant Update)
+// @version      9.2
+// @description  Reference layout, PS4, Rainbow Shop, and local HUD code updates
+// @match        *://game.chronodivide.com/*
+// @include      *://game.chronodivide.com/*
+// @run-at       document-idle
+// @grant        none
+// ==/UserScript==
 (function () {
-  try {
-    if (window.__RA2_HUD_V3_LOADED__) return;
-    window.__RA2_HUD_V3_LOADED__ = true;
+  'use strict';
+  if (window.__CD_HUD_BASE_V92__) return;
+  window.__CD_HUD_BASE_V92__ = true;
+  const CUSTOM_KEY = 'cd_pro_hud_custom_code_v92';
+  const FAILED_KEY = 'cd_pro_hud_failed_code_v92';
+  const ERROR_KEY = 'cd_pro_hud_boot_error_v92';
 
-    const STORAGE_KEY = "ra2_hud_v3_config";
-    const CUSTOM_CODE_KEY = "ra2_hud_custom_code";
-    const clone = (obj) => JSON.parse(JSON.stringify(obj));
+  // Built-in HUD remains available even when there is no saved custom script.
+  function defaultHUD() {
+(function(){
+'use strict';
+if(window.__CD_HUD_V91__)return;window.__CD_HUD_V91__=true;
+const STORAGE_KEY='cd_pro_hud_v9_reference_layout_1',LEGACY_KEY='cd_pro_hud_v9_settings';
+const THEMES={
+ soviet:{name:'Soviet (ក្រហម-មាស)',swatch:'#c91414',btnBg:'radial-gradient(circle at 35% 30%,#c91414 0%,#7a0000 65%,#420000 100%)',btnActive:'radial-gradient(circle,#ffe566 0%,#d4a000 100%)',border:'#ffd700',text:'#ffd700',activeText:'#3d0000',modalBg:'rgba(24,3,3,0.96)',accentBtnBg:'#5c0000',accentText:'#ffd700',padBg:'radial-gradient(circle,rgba(95,0,0,0.68) 0%,rgba(35,0,0,0.88) 100%)',knobBg:'radial-gradient(circle at 35% 30%,#ff3333 0%,#990000 70%,#4d0000 100%)',dpadBg:'radial-gradient(circle,#7a0000 0%,#3d0000 75%,#240000 100%)',deselBg:'radial-gradient(circle at 35% 30%,#1d5ca8 0%,#0d2b57 100%)',deselActive:'radial-gradient(circle,#66d9ff 0%,#1d7cc2 100%)',deselBorder:'#66d9ff',holdBg:'radial-gradient(circle at 35% 30%,#d96b00 0%,#7d3600 100%)',holdActive:'radial-gradient(circle,#ffeb3b 0%,#ff9800 100%)',holdBorder:'#ffb74d',setBg:'radial-gradient(circle at 35% 30%,#1b8a4b 0%,#0d4a27 100%)',setActive:'radial-gradient(circle,#69f0ae 0%,#00c853 100%)',setBorder:'#69f0ae'},
+ allied:{name:'Allied (ខៀវ-ប្រាក់)',swatch:'#1a68c4',btnBg:'radial-gradient(circle at 35% 30%,#1e6fd9 0%,#0e3d82 65%,#071f47 100%)',btnActive:'radial-gradient(circle,#e8f4ff 0%,#8ec5ff 100%)',border:'#c8e0ff',text:'#e8f4ff',activeText:'#071f47',modalBg:'rgba(6,18,40,0.96)',accentBtnBg:'#0f3875',accentText:'#d9ecff',padBg:'radial-gradient(circle,rgba(20,75,155,0.65),rgba(7,25,60,0.88))',knobBg:'radial-gradient(circle at 35% 30%,#4fa3ff,#1655a8 70%,#0a2a5c)',dpadBg:'radial-gradient(circle,#124891,#092552 75%,#051533)',deselBg:'radial-gradient(circle at 35% 30%,#a82424,#5c0d0d)',deselActive:'radial-gradient(circle,#ff8080,#d93636)',deselBorder:'#ff8a8a',holdBg:'radial-gradient(circle at 35% 30%,#c97a00,#6e3d00)',holdActive:'radial-gradient(circle,#ffe566,#ff9d00)',holdBorder:'#ffd166',setBg:'radial-gradient(circle at 35% 30%,#00897b,#004d40)',setActive:'radial-gradient(circle,#64ffda,#00bfa5)',setBorder:'#64ffda'},
+ yuri:{name:'Yuri (ស្វាយ-បៃតង)',swatch:'#7b1fa2',btnBg:'radial-gradient(circle at 35% 30%,#8e24aa,#4a0e63 65%,#230433)',btnActive:'radial-gradient(circle,#76ff03,#00c853)',border:'#69f0ae',text:'#b9f6ca',activeText:'#1a0026',modalBg:'rgba(20,3,32,0.96)',accentBtnBg:'#460c5e',accentText:'#69f0ae',padBg:'radial-gradient(circle,rgba(105,22,140,0.65),rgba(30,5,45,0.88))',knobBg:'radial-gradient(circle at 35% 30%,#ba68c8,#6a1b9a 70%,#31084a)',dpadBg:'radial-gradient(circle,#5e147d,#2f0742 75%,#190226)',deselBg:'radial-gradient(circle at 35% 30%,#00838f,#00424a)',deselActive:'radial-gradient(circle,#84ffff,#00bcd4)',deselBorder:'#84ffff',holdBg:'radial-gradient(circle at 35% 30%,#ad1457,#5c062c)',holdActive:'radial-gradient(circle,#ff80ab,#f50057)',holdBorder:'#ff80ab',setBg:'radial-gradient(circle at 35% 30%,#2e7d32,#1b5e20)',setActive:'radial-gradient(circle,#b2ff59,#64dd17)',setBorder:'#b2ff59'},
+ darkglass:{name:'Dark Glass (ខ្មៅថ្លា)',swatch:'#3a3a40',btnBg:'radial-gradient(circle at 35% 30%,rgba(72,72,82,0.82),rgba(28,28,34,0.88))',btnActive:'radial-gradient(circle,#fff,#bec8d7)',border:'rgba(255,255,255,0.55)',text:'#f2f4f8',activeText:'#141418',modalBg:'rgba(18,18,22,0.95)',accentBtnBg:'#34343c',accentText:'#fff',padBg:'radial-gradient(circle,rgba(55,55,64,0.52),rgba(18,18,22,0.75))',knobBg:'radial-gradient(circle at 35% 30%,#9ba0af,#41444e)',dpadBg:'radial-gradient(circle,#34343c,#14141a)',deselBg:'radial-gradient(circle at 35% 30%,#3878be,#163458)',deselActive:'radial-gradient(circle,#90caf9,#42a5f5)',deselBorder:'#90caf9',holdBg:'radial-gradient(circle at 35% 30%,#d27819,#6e370a)',holdActive:'radial-gradient(circle,#ffe082,#ffb300)',holdBorder:'#ffcc80',setBg:'radial-gradient(circle at 35% 30%,#2e9b5f,#144b2d)',setActive:'radial-gradient(circle,#a5d6a7,#4caf50)',setBorder:'#a5d6a7'}
+};
+const ICONS={
+ DEP:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/>',
+ STP:'<polygon points="8 2 16 2 22 8 22 16 16 22 8 22 2 16 2 8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="currentColor"/>',
+ GRD:'<path d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 7v10M8.5 11.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ SCT:'<circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M9.5 4.5L12 2l2.5 2.5M9.5 19.5L12 22l2.5-2.5M4.5 9.5L2 12l2.5 2.5M19.5 9.5L22 12l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ ALL:'<rect x="3" y="8" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="4" width="9" height="9" rx="2" fill="currentColor" opacity="0.9"/>',
+ CMB:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ HOM:'<path d="M3 10.5L12 3l9 7.5M5 9.5V20h5v-5h4v5h5V9.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
+ EVT:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.4" fill="currentColor"/>',
+ WPT:'<path d="M5 21V4M5 4h11l-2.5 4L16 12H5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/>',
+ FLW:'<circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/>',
+ BCN:'<path d="M12 21s-6-5.7-6-10.5a6 6 0 1112 0C18 15.3 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="10.5" r="2.3" fill="currentColor"/>',
+ CHT:'<path d="M21 11.5a8.5 8.5 0 01-12.3 7.6L3 21l1.9-5.7a8.5 8.5 0 1116.1-3.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ ESC:'<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ CTRL:'<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+ ALT:'<path d="M7 13l5-6 5 6M7 10l5-6 5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="17" width="16" height="3.5" rx="1.5" fill="currentColor"/>',
+ ATKM:'<path d="M4 18l8-8M8 10h4v4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/>',
+ SHFT:'<rect x="3" y="3" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 11v10M11 16h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ Q:'<path d="M3 21h18M5 21V9l5 3V9l5 3V5h4v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ W:'<path d="M6 21h12M8 21l1-9h6l1 9M7 12h10V6h-2v2h-2V6h-2v2H9V6H7v6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ E:'<circle cx="12" cy="5.5" r="2.8" fill="currentColor"/><path d="M7 21v-5l2-5h6l2 5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ R:'<rect x="3" y="13" width="18" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M7 13V9h7l2 4M14 10h7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
+ REP:'<path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.8-3.8a6 6 0 01-8 8l-6.9 6.9a2.1 2.1 0 01-3-3l6.9-6.9a6 6 0 018-8l-3.8 3.8z" fill="none" stroke="currentColor" stroke-width="2"/>',
+ SEL:'<path d="M12 2v20M17 6.5c0-2-2.2-3.5-5-3.5S7 4.5 7 6.5 9.2 10 12 10s5 1.5 5 3.5-2.2 3.5-5 3.5-5-1.5-5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ HOLDCNL:'<rect x="4" y="5" width="3.5" height="14" rx="1" fill="currentColor"/><rect x="9.5" y="5" width="3.5" height="14" rx="1" fill="currentColor"/><path d="M15.5 8.5l5 7M20.5 8.5l-5 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>',
+ DESEL:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
+ SETGRP:'<path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ PAD:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/><path d="M12 4.5v2M12 17.5v2M4.5 12h2M17.5 12h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ MOVE:'<path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'};
+const GROUP_NAMES={pad:'Joystick / D-Pad',combat:'ក្រុមប្រយុទ្ធ',tactical:'ក្រុមបញ្ជាពិសេស',build:'ក្រុមសង់/ជួសជុល',actions:'Hold/Cancel & ដោះទ័ព',groups:'ក្រុមលេខទ័ព (1–0)'};
+const defs=[];
+function def(id,name,sub,x,y,baseSize,group,type,key,code,keyCode,num){defs.push({id,name,sub,x,y,baseSize,group,type,key,code,keyCode,num});}
+def('PAD','Joystick / D-Pad',null,236,570,204,'pad','pad');
+def('HOLDCNL','Hold/Cancel ទិញ','ផ្អាក/លុប',1264,490,88,'actions','hold');
+def('DESEL','ដោះទ័ព (Deselect)','ដោះទ័ព',1371,490,88,'actions','desel');
+def('SETGRP','ចងក្រុម (Set Group)','ចងក្រុម',1139,630,69,'groups','setgrp');
+[1,2,3,4,5,6,7,8,0,9].forEach((n,i)=>def('G'+n,'ក្រុម '+n,null,[478,545,611,678,745,812,878,945,1005,1065][i],i<8?627:629,45,'groups','group',null,null,null,n));
+[['DEP','បើកផ្ទះ/ទាហាន (D)','បើក','d'],['STP','ឈប់ (S)','ឈប់','s'],['GRD','យាម (G)','យាម','g'],['FLW','តាមទ័ព (F)','តាម','f'],['SCT','បំបែកជួរ (X)','បំបែក','x'],['ALL','ទ័ពដូចគ្នា (T)','ដូចគ្នា','t'],['CMB','ទ័ពទាំងអស់ (P)','ទាំងអស់','p'],['BCN','បោះសញ្ញា (B)','ហៅ','b'],['HOM','ផ្ទះមេ (H)','ផ្ទះមេ','h'],['EVT','សញ្ញាផ្ទុះ (Space)','សញ្ញា',' '],['WPT','ផ្លូវដើរ (Z)','ផ្លូវ','z'],['CHT','ឆាត (Enter)','ឆាត','Enter'],['ESC','ម៉ឺនុយ (Esc)','ម៉ឺនុយ','Escape']].forEach(([id,name,sub,key],i)=>def(id,name,sub,154+(i%4)*78,[130,214,299,376][Math.floor(i/4)],72,'combat','key',key,key===' '?'Space':key.length===1?'Key'+key.toUpperCase():key,key===' '?32:key==='Enter'?13:key==='Escape'?27:key.toUpperCase().charCodeAt(0)));
+[['CTRL','បាញ់បង្ខំ (CTRL)','បាញ់បង្ខំ'],['ALT','ជាន់កិន (ALT)','ជាន់កិន'],['ATKM','ដើរបាញ់ (ATK-M)','ដើរបាញ់'],['SHFT','រើសថែម (SHFT)','រើសថែម']].forEach(([id,n,s],i)=>def(id,n,s,1282+(i%2)*86,122+Math.floor(i/2)*88,72,'tactical','mod'));
+[['Q','Tab ផ្ទះ (Q)','ផ្ទះ','q'],['W','Tab ប៉ម (W)','ប៉ម','w'],['E','Tab ទាហាន (E)','ទាហាន','e'],['R','Tab ឡាន (R)','ឡាន','r'],['REP','ជួសជុល (K)','ជួសជុល','k'],['SEL','លក់ (L)','លក់','l']].forEach(([id,n,s,k],i)=>def(id,n,s,1225+i%3*78,304+Math.floor(i/3)*81,66,'build','key',k,'Key'+k.toUpperCase(),k.toUpperCase().charCodeAt(0)));
+const BUILD_TABS=defs.filter(d=>['Q','W','E','R'].includes(d.id)).map(d=>({...d,label:d.id+' '+d.sub}));
+const SIZE_PRESETS={small:.78,medium:1,big:1.24};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const buildDefaultItems=()=>Object.fromEntries(defs.map(d=>[d.id,{enabled:true,scale:1,opacity:null,rx:d.x/1536,ry:d.y/710}]));
+const defaultSettings={layoutRevision:1,theme:'soviet',deviceMode:'auto',sizePreset:'medium',layoutMode:'freedom',padMode:'joystick',lastActivePadMode:'joystick',scale:1,opacity:.88,showLabels:true,hudVisible:true,snapGrid:false,inspectorAtTop:false,items:buildDefaultItems(),gamepad:{enabled:true,swapSticks:false,cursorSpeed:14,deadzone:.18,autoHideTouch:false,hidePadWhenConnected:true,r2HoldMode:false},shopGrid:{topPx:205,rightPx:14,cellW:60,cellH:48,gapX:4,gapY:2,rows:9}};
+function loadSettings(){try{const fresh=localStorage.getItem(STORAGE_KEY),p=JSON.parse(fresh||localStorage.getItem(LEGACY_KEY)||'null');if(!p)return clone(defaultSettings);const items=buildDefaultItems();if(fresh&&p.layoutRevision===1){for(const id in items)Object.assign(items[id],p.items?.[id]||{});}else{for(const id in items){const o=p.items?.[id];if(o)Object.assign(items[id],{enabled:o.enabled!==false,opacity:o.opacity??null});}}return {...clone(defaultSettings),...p,layoutRevision:1,...(!fresh?{scale:1,sizePreset:'medium',hudVisible:true}:{}),theme:THEMES[p.theme]?p.theme:'soviet',items,gamepad:{...defaultSettings.gamepad,...p.gamepad},shopGrid:{...defaultSettings.shopGrid,...p.shopGrid}};}catch(e){return clone(defaultSettings);}}
+let settings=loadSettings();const saveSettings=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));}catch(e){}};
+const getTheme=()=>THEMES[settings.theme]||THEMES.soviet,getItemCfg=id=>settings.items[id],getEffOpacity=id=>getItemCfg(id).opacity??settings.opacity;
+const detectDevice=()=>Math.max(innerWidth,innerHeight)<960||Math.min(innerWidth,innerHeight)<560?'iphone':'ipad';
+const getEffectiveDevice=()=>settings.deviceMode==='auto'?detectDevice():settings.deviceMode;
+const getDeviceScaleFactor=()=>Math.min(innerWidth/1536,innerHeight/710);
+let editMode=false,selectedEditId=null,calibrateGridMode=false,holdCancelMode=false,setGroupMode=false,controllerPadOverride=null;
+let root,hudSyncFn,gpStatusEl,gpCursorEl,gpBadgeEl,shopFrameEl,shopHintEl,calibOverlayEl,rclickOverlay;
+const itemDomMap={},freeBtnMap={};
+const shopState={active:false,row:0,col:0,tabIdx:0,pulseUntil:0,pulseColor:'#00ff88',lastStickMove:0,lastDpadNav:{up:0,down:0,left:0,right:0}};
+const modState={ctrl:false,alt:false,shift:false,atkMove:false},heldArrows={ArrowUp:false,ArrowDown:false,ArrowLeft:false,ArrowRight:false},ARROW_CODES={ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39},arrowSources={touch:{...heldArrows},gamepad:{...heldArrows}};
+const gpState={connected:false,id:'',cursorX:Math.round(innerWidth*.45),cursorY:Math.round(innerHeight*.5),leftDown:false,leftDragTarget:null,leftStartX:0,leftStartY:0,leftAtkMove:false,prevButtons:{},dpadTimers:{},dpadLongFired:{},lastFrameTime:0};
+function sendKey(type,key,code,keyCode,extraMods){const ae=document.activeElement;if(ae&&ae.tagName==='BUTTON')ae.blur();const useCtrl=extraMods?.ctrl??(modState.ctrl||modState.atkMove||key==='Control'&&type==='keydown'),useAlt=extraMods?.alt??(modState.alt||key==='Alt'&&type==='keydown'),useShift=extraMods?.shift??(modState.shift||modState.atkMove||key==='Shift'&&type==='keydown');const ev=new KeyboardEvent(type,{key,code,keyCode,which:keyCode,location:['Control','Shift','Alt'].includes(key)?1:0,repeat:false,ctrlKey:useCtrl,altKey:useAlt,shiftKey:useShift,metaKey:false,bubbles:true,cancelable:true,composed:true});try{Object.defineProperty(ev,'keyCode',{get:()=>keyCode});Object.defineProperty(ev,'which',{get:()=>keyCode});}catch(e){}(document.querySelector('canvas')||document.body||window).dispatchEvent(ev);}
+function tapKey(k,c,kc,m){sendKey('keydown',k,c,kc,m);setTimeout(()=>sendKey('keyup',k,c,kc,m),55);}
+function assignControlGroup(num){const s=String(num),c='Digit'+num,kc=48+num,m={ctrl:true,alt:false,shift:false};sendKey('keydown','Control','ControlLeft',17,m);setTimeout(()=>sendKey('keydown',s,c,kc,m),45);setTimeout(()=>sendKey('keyup',s,c,kc,m),140);setTimeout(()=>{if(!modState.ctrl&&!modState.atkMove)sendKey('keyup','Control','ControlLeft',17,{ctrl:false,alt:false,shift:false});},185);showToast('✓ បានចងក្រុមទ័ពលេខ '+num,1300);}
+function selectControlGroup(num){tapKey(String(num),'Digit'+num,48+num,{ctrl:false,alt:false,shift:modState.shift});}
+function syncArrows(){for(const d in heldArrows){const w=arrowSources.touch[d]||arrowSources.gamepad[d];if(w!==heldArrows[d]){heldArrows[d]=w;sendKey(w?'keydown':'keyup',d,d,ARROW_CODES[d]);}}}
+function setArrowState(u,d,l,r,src='touch'){Object.assign(arrowSources[src],{ArrowUp:u,ArrowDown:d,ArrowLeft:l,ArrowRight:r});syncArrows();}
+function releaseAllArrows(src){if(src)setArrowState(false,false,false,false,src);else{setArrowState(false,false,false,false,'touch');setArrowState(false,false,false,false,'gamepad');}}
+function getGameBounds(){const c=document.querySelector('canvas');if(c){const r=c.getBoundingClientRect();if(r.width>200&&r.height>200)return r;}return {left:0,top:0,right:innerWidth,bottom:innerHeight,width:innerWidth,height:innerHeight};}
+function getShopCellRect(row,col){const b=getGameBounds(),g=settings.shopGrid,x=b.right-g.rightPx-(g.cellW*2+g.gapX)+col*(g.cellW+g.gapX),y=b.top+g.topPx+row*(g.cellH+g.gapY);return{left:Math.round(x),top:Math.round(y),width:g.cellW,height:g.cellH,cx:Math.round(x+g.cellW/2),cy:Math.round(y+g.cellH/2)};}
+function targetAt(x,y){let e=document.elementFromPoint(x,y);if(e&&root&&root.contains(e))e=null;return e||document.querySelector('canvas');}
+function dispatchMouseEvent(target,type,x,y,button,buttons,m){if(!target)return;const common={bubbles:true,cancelable:true,view:window,clientX:Math.round(x),clientY:Math.round(y),screenX:Math.round(x),screenY:Math.round(y),button,buttons,which:buttons===0?0:button===2?3:1,ctrlKey:!!(m?.ctrl||modState.ctrl||modState.atkMove),altKey:!!(m?.alt||modState.alt),shiftKey:!!(m?.shift||modState.shift||modState.atkMove)};const pm={mousedown:'pointerdown',mousemove:'pointermove',mouseup:'pointerup'};if(pm[type])try{target.dispatchEvent(new PointerEvent(pm[type],{...common,pointerId:1,pointerType:'mouse',isPrimary:true}));}catch(e){}target.dispatchEvent(new MouseEvent(type,common));}
+function dispatchLeftClickAt(x,y,el,m){const t=el||targetAt(x,y);if(!t)return;dispatchMouseEvent(t,'mousemove',x,y,0,0,m);dispatchMouseEvent(t,'mousedown',x,y,0,1,m);setTimeout(()=>{dispatchMouseEvent(t,'mouseup',x,y,0,0,m);dispatchMouseEvent(t,'click',x,y,0,0,m);},40);}
+function dispatchRightClickAt(x,y,el,m){const t=el||targetAt(x,y);if(!t)return;dispatchMouseEvent(t,'mousemove',x,y,0,0,m);dispatchMouseEvent(t,'mousedown',x,y,2,2,m);setTimeout(()=>{dispatchMouseEvent(t,'mouseup',x,y,2,0,m);dispatchMouseEvent(t,'contextmenu',x,y,2,0,m);},40);}
+function dispatchWheelAt(x,y,deltaY){const t=targetAt(x,y);if(t)try{t.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,view:window,clientX:Math.round(x),clientY:Math.round(y),deltaY,deltaMode:0}));}catch(e){}}
+function triggerRightClickDeselect(){const b=getGameBounds();dispatchRightClickAt(b.left+b.width*.35,b.top+b.height*.45,document.querySelector('canvas'));}
+function isPadVisibleNow(){if(!settings.hudVisible||!getItemCfg('PAD').enabled||settings.padMode==='off')return false;if(gpState.connected&&settings.gamepad.enabled){if(controllerPadOverride!==null)return controllerPadOverride;if(settings.gamepad.hidePadWhenConnected)return false;}return true;}
+function togglePadQuick(){releaseAllArrows('touch');if(gpState.connected&&settings.gamepad.enabled){if(isPadVisibleNow()){controllerPadOverride=false;showToast('🎮 បិទ Joystick/D-Pad');}else{if(settings.padMode==='off')settings.padMode=settings.lastActivePadMode||'joystick';settings.items.PAD.enabled=true;settings.hudVisible=true;controllerPadOverride=true;}}else if(settings.padMode==='off'||!settings.items.PAD.enabled){settings.padMode=settings.lastActivePadMode||'joystick';settings.items.PAD.enabled=true;}else{settings.lastActivePadMode=settings.padMode;settings.padMode='off';}saveSettings();hudSyncFn?.();}
+function makeSvgIcon(id,px){if(/^G[0-9]$/.test(id))return `<span style="font-weight:900;font-size:${px}px">${id[1]}</span>`;return `<svg viewBox="0 0 24 24" width="${px}" height="${px}" style="display:block;pointer-events:none;flex-shrink:0">${ICONS[id]||ICONS.DEP}</svg>`;}
+function applyBtnStyle(btn,active,variant){const t=getTheme();if(['desel','hold','setgrp'].includes(variant)){const v=variant==='setgrp'?'set':variant;btn.style.background=active?t[v+'Active']:t[v+'Bg'];btn.style.color=active?t.activeText:'#fff';btn.style.borderColor=active?'#fff':t[v+'Border'];}else{btn.style.background=active?t.btnActive:t.btnBg;btn.style.color=active?t.activeText:t.text;btn.style.borderColor=t.border;}btn.style.transform=active?'scale(.92)':'scale(1)';}
+function showToast(msg,dur=1500){if(!root)return;let el=root.querySelector('#cd-hud-toast');if(!el){el=document.createElement('div');el.id='cd-hud-toast';el.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:16px;font-size:12px;font-weight:bold;pointer-events:none;z-index:2147483647;transition:opacity .25s;white-space:nowrap';root.append(el);}const t=getTheme();el.style.background=t.modalBg;el.style.border='1.5px solid '+t.border;el.style.color=t.text;el.textContent=msg;el.style.opacity='1';clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity='0',dur);}
+function showTapRipple(x,y,color='#ffeb3b'){if(!root)return;const dot=document.createElement('div');dot.style.cssText=`position:fixed;left:${x-16}px;top:${y-16}px;width:32px;height:32px;border-radius:50%;border:2.5px solid ${color};background:rgba(255,215,0,.22);pointer-events:none;z-index:2147483646;transition:transform .24s,opacity .24s`;root.append(dot);requestAnimationFrame(()=>{dot.style.transform='scale(1.55)';dot.style.opacity='0';});setTimeout(()=>dot.remove(),260);}
+function updateShopFramePosition(){if(!shopFrameEl)return;const show=shopState.active||calibrateGridMode;shopFrameEl.style.display=show?'block':'none';shopHintEl.style.display=shopState.active?'flex':'none';if(!show)return;shopState.row=Math.max(0,Math.min(settings.shopGrid.rows-1,shopState.row));shopState.col=shopState.col?1:0;const r=getShopCellRect(shopState.row,shopState.col);Object.assign(shopFrameEl.style,{left:r.left-3+'px',top:r.top-3+'px',width:r.width+6+'px',height:r.height+6+'px'});const b=getGameBounds(),g=settings.shopGrid;shopHintEl.style.right=innerWidth-(b.right-g.rightPx-(g.cellW*2+g.gapX))+8+'px';shopHintEl.style.top=Math.max(12,r.top-6)+'px';shopHintEl.innerHTML=`<b>🌈 ${BUILD_TABS[shopState.tabIdx].label} (${shopState.row+1}-${shopState.col+1})</b><span>✕ ទិញ | ○/L2 ផ្អាក/លុប | □ ដាក់ផ្ទះ</span>`;}
+function renderCalibGrid(){if(!calibOverlayEl)return;calibOverlayEl.style.display=calibrateGridMode?'block':'none';calibOverlayEl.replaceChildren();if(calibrateGridMode)for(let r=0;r<settings.shopGrid.rows;r++)for(let c=0;c<2;c++){const p=getShopCellRect(r,c),box=document.createElement('div');box.style.cssText=`position:fixed;left:${p.left}px;top:${p.top}px;width:${p.width}px;height:${p.height}px;border:1.5px dashed white;background:rgba(0,229,255,.14);color:white;font-size:10px;display:grid;place-items:center;box-sizing:border-box;pointer-events:none`;box.textContent=`${r+1}-${c+1}`;calibOverlayEl.append(box);}updateShopFramePosition();}
+function releaseGamepadDrag(){if(gpState.leftDown){dispatchMouseEvent(gpState.leftDragTarget||document.querySelector('canvas'),'mouseup',gpState.cursorX,gpState.cursorY,0,0,gpState.leftAtkMove?{ctrl:true,shift:true}:null);gpState.leftDown=false;}if(gpState.leftAtkMove){if(!modState.ctrl&&!modState.atkMove)sendKey('keyup','Control','ControlLeft',17,{ctrl:false});if(!modState.shift&&!modState.atkMove)sendKey('keyup','Shift','ShiftLeft',16,{shift:false});gpState.leftAtkMove=false;}gpState.leftDragTarget=null;setCursorVisual('normal');}
+function setShopActive(active,silent){if(shopState.active===active)return;shopState.active=active;if(active){releaseGamepadDrag();Object.values(gpState.dpadTimers).forEach(clearTimeout);gpState.dpadTimers={};const c=getShopCellRect(shopState.row,shopState.col);dispatchMouseEvent(targetAt(c.cx,c.cy),'mousemove',c.cx,c.cy,0,0);if(!silent)showToast('🌈 ស៊ុមទិញ (✕ ទិញ | ○ ផ្អាក/លុប | R2 បិទ)');}else dispatchMouseEvent(targetAt(gpState.cursorX,gpState.cursorY),'mousemove',gpState.cursorX,gpState.cursorY,0,0);updateShopFramePosition();}
+function moveShopSelection(dr,dc){const max=settings.shopGrid.rows-1;let nr=shopState.row+dr,nc=(shopState.col+dc+2)%2;if(nr>max||nr<0){const c=getShopCellRect(nr>max?max:0,shopState.col);dispatchWheelAt(c.cx,c.cy,nr>max?120:-120);nr=Math.max(0,Math.min(max,nr));}shopState.row=nr;shopState.col=nc;updateShopFramePosition();const c=getShopCellRect(nr,nc);dispatchMouseEvent(targetAt(c.cx,c.cy),'mousemove',c.cx,c.cy,0,0);}
+function switchShopTab(delta){shopState.tabIdx=(shopState.tabIdx+delta+4)%4;const t=BUILD_TABS[shopState.tabIdx];tapKey(t.key,t.code,t.keyCode);shopState.row=shopState.col=0;updateShopFramePosition();showToast('🌈 Tab៖ '+t.label,850);}
+function shopTriggerAction(type,autoExit){const c=getShopCellRect(shopState.row,shopState.col),t=targetAt(c.cx,c.cy);shopState.pulseUntil=performance.now()+160;shopState.pulseColor=type==='buy'?'#00ff88':'#ff9100';showTapRipple(c.cx,c.cy,shopState.pulseColor);if(type==='buy'){dispatchLeftClickAt(c.cx,c.cy,t);if(autoExit)setTimeout(()=>{setShopActive(false,true);showToast('📍 ចុច ✕ លើផែនទីដើម្បីដាក់ផ្ទះ');},70);}else dispatchRightClickAt(c.cx,c.cy,t);}
+function getActiveGamepad(){try{return Array.from(navigator.getGamepads?.()||[]).find(p=>p&&p.connected)||null;}catch(e){return null;}}
+const isBtnPressed=(gp,i)=>!!(gp.buttons?.[i]&&(gp.buttons[i].pressed||gp.buttons[i].value>.35));
+function updateGamepadStatusUI(){if(gpStatusEl)gpStatusEl.textContent=gpState.connected?'🟢 បានភ្ជាប់៖ '+gpState.id.slice(0,32):'⚪ មិនទាន់ស្គាល់ដៃហ្គេម — ភ្ជាប់ Bluetooth រួចចុច ✕';if(gpBadgeEl)gpBadgeEl.style.display=gpState.connected&&settings.gamepad.enabled?'flex':'none';if(gpCursorEl)gpCursorEl.style.display=gpState.connected&&settings.gamepad.enabled?'block':'none';}
+function setCursorVisual(mode){const r=gpCursorEl?.firstChild;if(!r)return;r.style.borderColor=mode==='left'?'#69f0ae':mode==='right'?'#ff9800':getTheme().border;r.style.transform=mode==='left'?'scale(.86)':mode==='right'?'scale(1.18)':'scale(1)';}
+function clearGamepadInput(){releaseAllArrows('gamepad');releaseGamepadDrag();Object.values(gpState.dpadTimers).forEach(clearTimeout);gpState.dpadTimers={};gpState.prevButtons={};if(shopState.active)setShopActive(false,true);}
+function pollGamepad(now){requestAnimationFrame(pollGamepad);if(shopFrameEl&&(shopState.active||calibrateGridMode)){const h=now*.24%360,a=now*.18%360,p=now<shopState.pulseUntil,c1=`hsl(${h},100%,55%)`,c3=`hsl(${(h+120)%360},100%,52%)`,c5=`hsl(${(h+240)%360},100%,58%)`;shopFrameEl.style.borderImage=`linear-gradient(${a}deg,${c1},${c3},${c5},${c1}) 1`;shopFrameEl.style.boxShadow=p?`0 0 22px ${shopState.pulseColor},inset 0 0 18px ${shopState.pulseColor}`:`0 0 14px ${c1},inset 0 0 10px ${c3}`;shopFrameEl.style.transform=p?'scale(.92)':'scale(1)';}
+ const dtScale=(gpState.lastFrameTime?Math.min(48,now-gpState.lastFrameTime):16.67)/16.67;gpState.lastFrameTime=now;const gp=getActiveGamepad();if(!gp){if(gpState.connected){gpState.connected=false;gpState.id='';controllerPadOverride=null;clearGamepadInput();updateGamepadStatusUI();hudSyncFn?.();showToast('ដៃហ្គេម PS4 ត្រូវបានផ្តាច់');}return;}
+ if(!gpState.connected){gpState.connected=true;gpState.id=gp.id||'PS4 DualShock 4';controllerPadOverride=null;gpState.cursorX=Math.round(innerWidth*.45);gpState.cursorY=Math.round(innerHeight*.5);if(settings.gamepad.autoHideTouch&&settings.gamepad.enabled)settings.hudVisible=false;updateGamepadStatusUI();hudSyncFn?.();showToast('🎮 ភ្ជាប់ PS4 រួចរាល់! R2 = ស៊ុមទិញ',2200);}
+ if(!settings.gamepad.enabled||document.hidden){clearGamepadInput();return;}
+ const onPress=(k,d,fn)=>{const w=!!gpState.prevButtons[k];gpState.prevButtons[k]=d;if(d&&!w)fn();};const r2=isBtnPressed(gp,7);if(settings.gamepad.r2HoldMode){if(r2&&!shopState.active)setShopActive(true);else if(!r2&&shopState.active)setShopActive(false,true);gpState.prevButtons.r2=r2;}else onPress('r2',r2,()=>setShopActive(!shopState.active));
+ const dz=settings.gamepad.deadzone,lx=gp.axes[0]||0,ly=gp.axes[1]||0,rx=gp.axes[2]||0,ry=gp.axes[3]||0,cx=settings.gamepad.swapSticks?rx:lx,cy=settings.gamepad.swapSticks?ry:ly,px=settings.gamepad.swapSticks?lx:rx,py=settings.gamepad.swapSticks?ly:ry,pDz=Math.max(.28,dz+.1);setArrowState(py< -pDz,py>pDz,px< -pDz,px>pDz,'gamepad');const l1=isBtnPressed(gp,4);onPress('b17',isBtnPressed(gp,17),()=>{if(l1)togglePadQuick();else{settings.hudVisible=!settings.hudVisible;saveSettings();hudSyncFn?.();}});onPress('b9',isBtnPressed(gp,9),()=>tapKey('Escape','Escape',27));
+ if(shopState.active){[{k:'up',i:12,dr:-1,dc:0},{k:'down',i:13,dr:1,dc:0},{k:'left',i:14,dr:0,dc:-1},{k:'right',i:15,dr:0,dc:1}].forEach(d=>{const dn=isBtnPressed(gp,d.i),pr=!!gpState.prevButtons['s_'+d.k];gpState.prevButtons['s_'+d.k]=dn;if(dn&&(!pr||now>=shopState.lastDpadNav[d.k])){moveShopSelection(d.dr,d.dc);shopState.lastDpadNav[d.k]=now+(pr?110:260);}});if(Math.hypot(cx,cy)>Math.max(.45,dz+.2)){if(now-shopState.lastStickMove>175){moveShopSelection(Math.abs(cy)>=Math.abs(cx)?(cy>0?1:-1):0,Math.abs(cx)>Math.abs(cy)?(cx>0?1:-1):0);shopState.lastStickMove=now;}}else shopState.lastStickMove=0;onPress('s_l1',isBtnPressed(gp,4),()=>switchShopTab(-1));onPress('s_r1',isBtnPressed(gp,5),()=>switchShopTab(1));onPress('s_buy',isBtnPressed(gp,0),()=>shopTriggerAction('buy',false));onPress('s_plc',isBtnPressed(gp,2),()=>shopTriggerAction('buy',true));onPress('s_cnl',isBtnPressed(gp,1)||isBtnPressed(gp,6),()=>shopTriggerAction('cancel',false));onPress('s_cls',isBtnPressed(gp,3),()=>setShopActive(false,true));gpState.prevButtons.b2=isBtnPressed(gp,2);gpState.prevButtons.b3=isBtnPressed(gp,3);gpState.prevButtons.b5=isBtnPressed(gp,5);gpState.prevButtons.rc=isBtnPressed(gp,1)||isBtnPressed(gp,6);return;}
+ const mag=Math.hypot(cx,cy);if(mag>dz){const norm=Math.min(1,(mag-dz)/(1-dz)),spd=settings.gamepad.cursorSpeed*(norm*(.45+.55*norm))*dtScale;gpState.cursorX=Math.max(2,Math.min(innerWidth-2,gpState.cursorX+cx/mag*spd));gpState.cursorY=Math.max(2,Math.min(innerHeight-2,gpState.cursorY+cy/mag*spd));const ht=gpState.leftDown?gpState.leftDragTarget:targetAt(gpState.cursorX,gpState.cursorY);dispatchMouseEvent(ht,'mousemove',gpState.cursorX,gpState.cursorY,0,gpState.leftDown?1:0,gpState.leftAtkMove?{ctrl:true,shift:true}:null);}if(gpCursorEl)gpCursorEl.style.transform=`translate3d(${Math.round(gpState.cursorX)}px,${Math.round(gpState.cursorY)}px,0)`;
+ const lc=isBtnPressed(gp,0),rc=isBtnPressed(gp,1)||isBtnPressed(gp,6);if(lc&&!gpState.leftDown){gpState.leftDown=true;gpState.leftStartX=gpState.cursorX;gpState.leftStartY=gpState.cursorY;gpState.leftAtkMove=l1;const el=targetAt(gpState.cursorX,gpState.cursorY);gpState.leftDragTarget=el;const m=l1?{ctrl:true,shift:true}:null;if(l1){sendKey('keydown','Control','ControlLeft',17,m);sendKey('keydown','Shift','ShiftLeft',16,m);}showTapRipple(gpState.cursorX,gpState.cursorY,l1?'#ff5252':'#69f0ae');setCursorVisual('left');dispatchMouseEvent(el,'mousemove',gpState.cursorX,gpState.cursorY,0,0,m);dispatchMouseEvent(el,'mousedown',gpState.cursorX,gpState.cursorY,0,1,m);}else if(!lc&&gpState.leftDown){const ue=gpState.leftDragTarget||targetAt(gpState.cursorX,gpState.cursorY),m=gpState.leftAtkMove?{ctrl:true,shift:true}:null;dispatchMouseEvent(ue,'mouseup',gpState.cursorX,gpState.cursorY,0,0,m);if(Math.hypot(gpState.cursorX-gpState.leftStartX,gpState.cursorY-gpState.leftStartY)<10)dispatchMouseEvent(ue,'click',gpState.cursorX,gpState.cursorY,0,0,m);gpState.leftDown=false;releaseGamepadDrag();}
+ onPress('rc',rc,()=>{if(l1){const el=targetAt(gpState.cursorX,gpState.cursorY),x=gpState.cursorX,y=gpState.cursorY;sendKey('keydown','Control','ControlLeft',17,{ctrl:true});dispatchMouseEvent(el,'mousedown',x,y,0,1,{ctrl:true});showTapRipple(x,y,'#ff1744');setTimeout(()=>{dispatchMouseEvent(el,'mouseup',x,y,0,0,{ctrl:true});if(!modState.ctrl&&!modState.atkMove)sendKey('keyup','Control','ControlLeft',17,{ctrl:false});},45);}else{setCursorVisual('right');showTapRipple(gpState.cursorX,gpState.cursorY,'#ff9800');dispatchRightClickAt(gpState.cursorX,gpState.cursorY);setTimeout(()=>setCursorVisual(gpState.leftDown?'left':'normal'),140);}});
+ onPress('b2',isBtnPressed(gp,2),()=>l1?tapKey('x','KeyX',88):tapKey('d','KeyD',68));onPress('b3',isBtnPressed(gp,3),()=>l1?tapKey('g','KeyG',71):tapKey('s','KeyS',83));onPress('b5',isBtnPressed(gp,5),()=>l1?tapKey('p','KeyP',80):tapKey('t','KeyT',84));onPress('b10',isBtnPressed(gp,10),()=>tapKey('h','KeyH',72));onPress('b11',isBtnPressed(gp,11),()=>tapKey(' ','Space',32));onPress('b8',isBtnPressed(gp,8),()=>l1?tapKey('l','KeyL',76):tapKey('k','KeyK',75));
+ [{i:12,tab:0,g:1},{i:15,tab:1,g:2},{i:13,tab:2,g:3},{i:14,tab:3,g:4}].forEach(d=>{const k='dp'+d.i,dn=isBtnPressed(gp,d.i),w=!!gpState.prevButtons[k];gpState.prevButtons[k]=dn;if(dn&&!w){if(l1){gpState.dpadLongFired[k]=false;gpState.dpadTimers[k]=setTimeout(()=>{gpState.dpadLongFired[k]=true;assignControlGroup(d.g);},420);}else{shopState.tabIdx=d.tab;const t=BUILD_TABS[d.tab];tapKey(t.key,t.code,t.keyCode);}}else if(!dn&&w&&gpState.dpadTimers[k]){clearTimeout(gpState.dpadTimers[k]);gpState.dpadTimers[k]=null;if(!gpState.dpadLongFired[k])selectControlGroup(d.g);}});
+}
+function positionFreeItem(el,id,w,h){const c=getItemCfg(id),vw=innerWidth,vh=innerHeight;el.style.left=Math.max(2,Math.min(vw-w-2,Math.round(c.rx*vw-w/2)))+'px';el.style.top=Math.max(2,Math.min(vh-h-2,Math.round(c.ry*vh-h/2)))+'px';}
+function attachCustomDrag(el,id,onSelect){let drag=null;el.addEventListener('pointerdown',e=>{if(!editMode||drag)return;e.preventDefault();e.stopPropagation();try{el.setPointerCapture(e.pointerId);}catch(x){}const d=defs.find(d=>d.id===id),ids=settings.layoutMode==='group'?defs.filter(x=>x.group===d.group&&getItemCfg(x.id).enabled&&itemDomMap[x.id]?.offsetWidth).map(x=>x.id):[id];drag={ptr:e.pointerId,x:e.clientX,y:e.clientY,targets:ids.map(id=>{const n=itemDomMap[id];return{id,n,l:parseFloat(n.style.left),t:parseFloat(n.style.top),w:n.offsetWidth,h:n.offsetHeight};})};onSelect(id);},{passive:false});el.addEventListener('pointermove',e=>{if(!drag||drag.ptr!==e.pointerId||!editMode)return;e.preventDefault();let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(settings.snapGrid){dx=Math.round(dx/10)*10;dy=Math.round(dy/10)*10;}for(const t of drag.targets){dx=Math.max(2-t.l,Math.min(innerWidth-t.w-2-t.l,dx));dy=Math.max(2-t.t,Math.min(innerHeight-t.h-2-t.t,dy));}for(const t of drag.targets){const x=t.l+dx,y=t.t+dy;t.n.style.left=x+'px';t.n.style.top=y+'px';getItemCfg(t.id).rx=(x+t.w/2)/innerWidth;getItemCfg(t.id).ry=(y+t.h/2)/innerHeight;}},{passive:false});const end=e=>{if(drag?.ptr===e.pointerId){drag=null;saveSettings();}};['pointerup','pointercancel','lostpointercapture'].forEach(k=>el.addEventListener(k,end));}
+function createHUD(){if(document.getElementById('cd-pro-hud')||!document.body)return;
+ const el=(tag,css='',text)=>{const n=document.createElement(tag);n.style.cssText=css;if(text!==undefined)n.textContent=text;return n;};
+ root=el('div','position:fixed;inset:0;pointer-events:none;z-index:2147483647;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:-apple-system,BlinkMacSystemFont,"Khmer Sangam MN",sans-serif');root.id='cd-pro-hud';
+ const protect=n=>{n.tabIndex=-1;n.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation();});};
+ const overlay=(z,css='')=>el('div',`position:fixed;inset:0;display:none;pointer-events:none;z-index:${z};${css}`);
+ const snap=overlay(2147483641,'background-image:linear-gradient(to right,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.12) 1px,transparent 1px);background-size:40px 40px');
+ calibOverlayEl=overlay(2147483644);shopFrameEl=el('div','position:fixed;display:none;box-sizing:border-box;border:4px solid transparent;border-radius:4px;pointer-events:none;z-index:2147483647;transition:left .07s,top .07s,transform .08s');shopHintEl=el('div','position:fixed;display:none;flex-direction:column;padding:6px 10px;border-radius:10px;background:rgba(14,14,24,.92);border:1.5px solid #ffd700;pointer-events:none;z-index:2147483647;font-size:11px;color:white;white-space:nowrap');
+ gpCursorEl=el('div','position:fixed;top:-14px;left:-14px;width:28px;height:28px;pointer-events:none;z-index:2147483647;display:none;will-change:transform');gpCursorEl.innerHTML='<div style="width:28px;height:28px;border-radius:50%;border:2.5px solid #ffd700;background:rgba(0,0,0,.18);box-shadow:0 0 8px #000;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><div style="width:6px;height:6px;border-radius:50%;background:#ff3333;border:1px solid white"></div></div>';
+ rclickOverlay=overlay(2147483640,'touch-action:none;box-shadow:inset 0 0 0 4px rgba(255,165,0,.85);background:rgba(255,145,0,.04)');rclickOverlay.innerHTML='<div style="position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#a04b00;border:2px solid #ffeb3b;color:white;padding:6px 14px;border-radius:18px;font-size:12px;font-weight:800;pointer-events:none;white-space:nowrap">⏸ HOLD / CANCEL៖ ចុច ១ ដង = ផ្អាក | ២ ដង = លុប</div>';rclickOverlay.addEventListener('pointerdown',e=>{if(!holdCancelMode)return;e.preventDefault();e.stopPropagation();showTapRipple(e.clientX,e.clientY,'#ff9800');rclickOverlay.style.pointerEvents='none';const t=targetAt(e.clientX,e.clientY);rclickOverlay.style.pointerEvents='auto';dispatchRightClickAt(e.clientX,e.clientY,t);},{passive:false});
+ const setHold=a=>{holdCancelMode=a;rclickOverlay.style.display=a?'block':'none';rclickOverlay.style.pointerEvents=a?'auto':'none';if(freeBtnMap.HOLDCNL)applyBtnStyle(freeBtnMap.HOLDCNL.btn,a,'hold');};
+ const setGroup=a=>{setGroupMode=a;if(freeBtnMap.SETGRP)applyBtnStyle(freeBtnMap.SETGRP.btn,a,'setgrp');if(a)showToast('🔗 រើសទ័ពរួច ចុចលេខ 1–0 ដើម្បីចងក្រុម!',1600);};
+ const selectEdit=id=>{selectedEditId=id;syncUI();};
+ const pad=el('div','position:fixed;pointer-events:auto;touch-action:none;border-radius:50%;z-index:2147483645');protect(pad);itemDomMap.PAD=pad;
+ const padBase='position:relative;width:100%;height:100%;border-radius:50%;border:2px solid;box-sizing:border-box;pointer-events:auto;touch-action:none;align-items:center;justify-content:center';const joy=el('div',padBase),dpad=el('div',padBase);const knob=el('div','width:27%;height:27%;border-radius:50%;border:1.5px solid;box-sizing:border-box;pointer-events:none'),center=el('div','position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:25%;height:25%;border:1.5px solid;border-radius:50%;pointer-events:none');joy.append(knob);dpad.append(center);const markers=[];
+ for(const [dir,txt,x,y] of [['up','▲',50,17],['down','▼',50,83],['left','◀',17,50],['right','▶',83,50]])for(const p of [joy,dpad]){const m=el('span',`position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);pointer-events:none;font-weight:bold`,txt);p.append(m);markers.push({m,p,dir});}
+ const padResetters=[];
+ for(const p of [joy,dpad]){let ptr=null;const reset=()=>{ptr=null;knob.style.transform='';markers.forEach(x=>{x.m.style.background='transparent';x.m.style.color=getTheme().text;});releaseAllArrows('touch');};padResetters.push(reset);const move=e=>{const r=p.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;let u=false,d=false,l=false,rt=false;if(p===joy){const max=Math.max(18,r.width*.28),dist=Math.hypot(dx,dy),f=dist>max?max/dist:1,z=Math.max(7,r.width*.09);knob.style.transform=`translate(${dx*f}px,${dy*f}px)`;u=dy*f< -z;d=dy*f>z;l=dx*f< -z;rt=dx*f>z;}else if(Math.hypot(dx,dy)>=r.width*.11){const a=Math.atan2(dy,dx)*180/Math.PI;rt=a> -67.5&&a<67.5;d=a>22.5&&a<157.5;l=a>112.5||a< -112.5;u=a> -157.5&&a< -22.5;}setArrowState(u,d,l,rt,'touch');if(p===dpad)for(const x of markers.filter(x=>x.p===dpad)){const on={up:u,down:d,left:l,right:rt}[x.dir];x.m.style.color=on?getTheme().activeText:getTheme().text;x.m.style.background=on?getTheme().border:'transparent';}};p.addEventListener('pointerdown',e=>{if(editMode||ptr!==null)return;e.preventDefault();e.stopPropagation();ptr=e.pointerId;try{p.setPointerCapture(ptr);}catch(x){}move(e);},{passive:false});p.addEventListener('pointermove',e=>{if(editMode||ptr!==e.pointerId)return;e.preventDefault();e.stopPropagation();move(e);},{passive:false});for(const k of ['pointerup','pointercancel','lostpointercapture'])p.addEventListener(k,e=>{if(ptr===e.pointerId)reset();});}
+ pad.append(joy,dpad);attachCustomDrag(pad,'PAD',selectEdit);root.append(pad);
+ const btnBase='position:fixed;pointer-events:auto;touch-action:none;border-radius:50%;border:1.5px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;margin:0;outline:none;-webkit-tap-highlight-color:transparent;box-sizing:border-box;z-index:2147483645;box-shadow:0 3px 10px rgba(0,0,0,.75)';
+ const buttonResetters=[];
+ for(const d of defs.filter(d=>d.type!=='pad')){const b=el('button',btnBase);b.type='button';protect(b);b.setAttribute('aria-label',d.name);const icon=el('span','display:flex;align-items:center;justify-content:center;pointer-events:none;line-height:1;font-weight:900');if(d.type==='group')icon.textContent=d.num;else icon.innerHTML=makeSvgIcon(d.id,24);b.append(icon);const lbl=d.sub?el('span','font-weight:800;line-height:1;pointer-events:none;white-space:nowrap',d.sub):null;if(lbl)b.append(lbl);const variant={hold:'hold',desel:'desel',setgrp:'setgrp'}[d.type]||'normal';let active=false,ptr=null,timer=null,assigned=false;const isActive=()=>d.type==='mod'?modState[{CTRL:'ctrl',ALT:'alt',ATKM:'atkMove',SHFT:'shift'}[d.id]]:d.type==='hold'?holdCancelMode:d.type==='setgrp'?setGroupMode:active;
+ const setMod=(id)=>{const name={CTRL:'ctrl',ALT:'alt',ATKM:'atkMove',SHFT:'shift'}[id];const before=[modState.ctrl||modState.atkMove,modState.alt,modState.shift||modState.atkMove];modState[name]=!modState[name];const after=[modState.ctrl||modState.atkMove,modState.alt,modState.shift||modState.atkMove];[['Control','ControlLeft',17],['Alt','AltLeft',18],['Shift','ShiftLeft',16]].forEach(([k,c,kc],i)=>{if(before[i]!==after[i])sendKey(after[i]?'keydown':'keyup',k,c,kc);});};
+ b.addEventListener('pointerdown',e=>{if(editMode||ptr!==null)return;e.preventDefault();e.stopPropagation();ptr=e.pointerId;try{b.setPointerCapture(ptr);}catch(x){}if(d.type==='key'){active=true;sendKey('keydown',d.key,d.code,d.keyCode);}else if(d.type==='mod')setMod(d.id);else if(d.type==='hold')setHold(!holdCancelMode);else if(d.type==='setgrp')setGroup(!setGroupMode);else if(d.type==='desel'){active=true;if(holdCancelMode)setHold(false);if(setGroupMode)setGroup(false);triggerRightClickDeselect();if(modState.atkMove){setMod('ATKM');applyBtnStyle(freeBtnMap.ATKM.btn,false,'normal');}}else if(d.type==='group'){active=true;assigned=false;const assign=()=>{assigned=true;assignControlGroup(d.num);const r=b.getBoundingClientRect();showTapRipple(r.left+r.width/2,r.top+r.height/2,'#69f0ae');};if(setGroupMode||modState.ctrl){assign();if(setGroupMode)setGroup(false);}else timer=setTimeout(assign,380);}applyBtnStyle(b,isActive(),variant);},{passive:false});
+ const finish=(ok,e)=>{if(ptr===null||e&&e.pointerId!==ptr)return;ptr=null;clearTimeout(timer);timer=null;if(d.type==='key'&&active)sendKey('keyup',d.key,d.code,d.keyCode);if(d.type==='group'&&ok&&!assigned)selectControlGroup(d.num);active=false;applyBtnStyle(b,isActive(),variant);};b.addEventListener('pointerup',e=>finish(true,e));b.addEventListener('pointercancel',e=>finish(false,e));b.addEventListener('lostpointercapture',e=>finish(false,e));buttonResetters.push(()=>finish(false));
+ itemDomMap[d.id]=b;freeBtnMap[d.id]={d,btn:b,icon,lbl,variant,isActive};attachCustomDrag(b,d.id,selectEdit);root.append(b);}
+ const releaseTouch=()=>{padResetters.forEach(f=>f());buttonResetters.forEach(f=>f());};
+ const panel=el('div','position:fixed;top:50px;left:10px;width:360px;max-width:92vw;max-height:82vh;box-sizing:border-box;border:2px solid;border-radius:14px;padding:11px;color:white;display:none;flex-direction:column;gap:8px;pointer-events:auto;z-index:2147483647;box-shadow:0 10px 30px #000a;font-size:12px;touch-action:pan-y;overflow:hidden');panel.addEventListener('pointerdown',e=>e.stopPropagation());
+ const insp=el('div','position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:355px;max-width:94vw;box-sizing:border-box;border:2px solid;border-radius:14px;padding:9px 11px;color:white;display:none;flex-direction:column;gap:6px;pointer-events:auto;z-index:2147483647;background:#200;font-size:12px');insp.addEventListener('pointerdown',e=>e.stopPropagation());
+ const top=el('div','position:fixed;top:.85vh;left:6.95vw;display:flex;gap:4px;align-items:center;flex-wrap:wrap;pointer-events:none;z-index:2147483647');
+ const themed=[];const mkBtn=(text,fn,css='')=>{const b=el('button','border:1px solid;border-radius:8px;padding:7px 6px;font-size:11.5px;font-weight:700;cursor:pointer;'+css,text);b.type='button';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();fn();});themed.push(b);return b;};
+ const tools=[];const tool=(id,text,fn,on=()=>false)=>{const b=el('button',btnBase+';position:relative;box-shadow:none;flex:none;');b.type='button';protect(b);if(id)b.innerHTML=makeSvgIcon(id,16);else b.textContent=text;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn();},{passive:false});tools.push({b,on});top.append(b);return b;};
+ function closePanel(){panel.style.display='none';if(calibrateGridMode){calibrateGridMode=false;renderCalibGrid();}}
+ function toggleEdit(a){releaseTouch();setHold(false);setGroup(false);editMode=a;selectedEditId=null;if(a){settings.hudVisible=true;closePanel();}saveSettings();syncUI();showToast(a?(settings.layoutMode==='group'?'📦 Group':'✋ Freedom'):'✓ បានរក្សាទុកទីតាំង!');}
+ const gear=tool(null,'⚙️',()=>{if(panel.style.display==='flex')closePanel();else{panel.style.display='flex';syncUI();}});const eye=tool(null,'👁',()=>{settings.hudVisible=!settings.hudVisible;if(!settings.hudVisible){releaseTouch();setHold(false);setGroup(false);}saveSettings();syncUI();});tool('PAD',null,togglePadQuick,isPadVisibleNow);tool('MOVE',null,()=>toggleEdit(!editMode),()=>editMode);
+ gpBadgeEl=el('div','display:none;align-items:center;padding:3px 8px;border-radius:12px;background:rgba(0,120,55,.9);border:1.5px solid #69f0ae;color:white;font-size:11px;font-weight:800','🎮 PS4');top.append(gpBadgeEl);
+ const modePill=mkBtn('',()=>{settings.layoutMode=settings.layoutMode==='freedom'?'group':'freedom';saveSettings();syncUI();},'pointer-events:auto');const snapPill=mkBtn('',()=>{settings.snapGrid=!settings.snapGrid;saveSettings();syncUI();},'pointer-events:auto');const donePill=mkBtn('✓ Done',()=>toggleEdit(false),'pointer-events:auto');top.append(modePill,snapPill,donePill);
+ const titleRow=el('div','display:flex;align-items:center;justify-content:space-between;gap:8px');const modalTitle=el('strong','','⚙️ Chrono Divide HUD v9.2');titleRow.append(modalTitle,mkBtn('✕',closePanel));panel.append(titleRow);
+ const tabBar=el('div','display:flex;gap:4px');panel.append(tabBar);let activeTab='general';const tabs={},tabButtons={};for(const [id,txt] of [['general','ទូទៅ'],['buttons','🎛 ប៊ូតុង'],['gamepad','🎮 PS4'],['shop','🌈 ទិញ'],['themes','ពណ៌']]){const b=mkBtn(txt,()=>{activeTab=id;if(id!=='shop'){calibrateGridMode=false;renderCalibGrid();}syncUI();},'flex:1;padding:6px 2px');tabButtons[id]=b;tabBar.append(b);tabs[id]=el('div','display:none;flex-direction:column;gap:8px;overflow-y:auto;max-height:62vh;padding-right:2px');panel.append(tabs[id]);}
+ const updates=[];const activeStyle=(b,a)=>{const t=getTheme();b.style.background=a?t.border:t.accentBtnBg;b.style.color=a?t.activeText:t.accentText;b.style.borderColor=t.border;};
+ const changed=()=>{saveSettings();syncUI();};
+ const row=(parent)=>{const r=el('div','display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap');parent.append(r);return r;};
+ const choice=(parent,label,options,get,put)=>{const ttl=el('strong','',label);parent.append(ttl);const r=row(parent);const bs=options.map(([k,txt])=>{const b=mkBtn(txt,()=>{put(k);changed();},'flex:1');r.append(b);return[k,b];});updates.push(()=>bs.forEach(([k,b])=>activeStyle(b,get()===k)));return ttl;};
+ const range=(parent,label,min,max,step,get,put,fmt=v=>v)=>{const lbl=el('div','display:flex;justify-content:space-between;gap:4px');const a=el('span','',label),val=el('strong');lbl.append(a,val);const i=el('input','width:100%;margin:0');i.type='range';i.min=min;i.max=max;i.step=step;i.addEventListener('input',()=>{put(Number(i.value));changed();});parent.append(lbl,i);updates.push(()=>{i.value=get();i.style.accentColor=getTheme().border;val.textContent=fmt(get());});return i;};
+ const dynamic=(parent,getText,fn,getActive=()=>false)=>{const b=mkBtn('',()=>{fn();changed();});parent.append(b);updates.push(()=>{b.textContent=getText();activeStyle(b,getActive());});return b;};
+ const pct=v=>Math.round(v*100)+'%';const gen=tabs.general;
+ const devLabel=choice(gen,'📱 Device Layout',[['auto','Auto'],['ipad','iPad'],['iphone','iPhone']],()=>settings.deviceMode,k=>{settings.deviceMode=k;for(const d of defs){Object.assign(settings.items[d.id],{rx:d.x/1536,ry:d.y/710,scale:1});}});updates.push(()=>devLabel.textContent='📱 ទម្រង់អេក្រង់៖ '+getEffectiveDevice().toUpperCase());
+ choice(gen,'🔘 ទំហំប៊ូតុង',[['small','តូច'],['medium','មធ្យម'],['big','ធំ']],()=>settings.sizePreset,k=>{settings.sizePreset=k;settings.scale=SIZE_PRESETS[k];});choice(gen,'✋ Custom Layout Mode',[['freedom','Freedom'],['group','Group']],()=>settings.layoutMode,k=>settings.layoutMode=k);choice(gen,'🕹 Joystick / D-Pad',[['joystick','Joystick'],['dpad','D-Pad'],['off','បិទ']],()=>settings.padMode,k=>{releaseTouch();settings.padMode=k;if(k!=='off'){settings.lastActivePadMode=k;settings.items.PAD.enabled=true;if(gpState.connected)controllerPadOverride=true;}else if(gpState.connected)controllerPadOverride=false;});
+ range(gen,'ទំហំរួម (Master Size)',.65,1.45,.05,()=>settings.scale,v=>{settings.scale=v;settings.sizePreset='custom';},pct);range(gen,'ភាពច្បាស់រួម (Opacity)',.2,1,.05,()=>settings.opacity,v=>settings.opacity=v,pct);
+ const f=row(gen);f.append(mkBtn('✋ ចូលកែទីតាំង',()=>toggleEdit(true),'flex:1'),mkBtn('↺ ដើមវិញ',()=>{releaseTouch();clearGamepadInput();setHold(false);setGroup(false);settings=clone(defaultSettings);controllerPadOverride=null;selectedEditId=null;changed();renderCalibGrid();updateGamepadStatusUI();showToast('បានកំណត់ទាំងអស់ដូចដើមវិញ!');},'flex:1'));
+ const q=row(tabs.buttons);q.append(mkBtn('បើកទាំងអស់',()=>{for(const d of defs)settings.items[d.id].enabled=true;changed();},'flex:1'),mkBtn('តែសំខាន់ៗ',()=>{const essential=new Set(['PAD','DEP','STP','ALL','HOM','CTRL','ATKM','HOLDCNL','DESEL','SETGRP','G1','G2','G3','G4','G5']);for(const d of defs)settings.items[d.id].enabled=essential.has(d.id);changed();},'flex:1'));dynamic(tabs.buttons,()=>settings.showLabels?'✓ មានអក្សរ':'✕ តែ Icon',()=>settings.showLabels=!settings.showLabels,()=>settings.showLabels);
+ let expanded=null;for(const d of defs){const card=el('div','border:1px solid #ffffff30;border-radius:9px;padding:5px 8px;background:#ffffff0f');tabs.buttons.append(card);const r=row(card);const t=mkBtn('',()=>{settings.items[d.id].enabled=!settings.items[d.id].enabled;changed();},'flex:1;text-align:left');const badge=el('span','font-size:10px');const exp=mkBtn('🎚',()=>{expanded=expanded===d.id?null:d.id;syncUI();});r.append(t,badge,exp);const drawer=el('div','display:none;flex-direction:column;gap:5px;padding-top:5px');card.append(drawer);range(drawer,'ទំហំ',.55,1.85,.05,()=>getItemCfg(d.id).scale,v=>getItemCfg(d.id).scale=v,pct);range(drawer,'ភាពច្បាស់',.15,1,.05,()=>getEffOpacity(d.id),v=>getItemCfg(d.id).opacity=v,pct);drawer.append(mkBtn('↺ ដើមវិញ',()=>{settings.items[d.id]=buildDefaultItems()[d.id];changed();}));updates.push(()=>{const c=getItemCfg(d.id);t.innerHTML=`${c.enabled?'✓':'✕'} ${d.name}`;badge.textContent=pct(c.scale)+'·'+pct(getEffOpacity(d.id));drawer.style.display=expanded===d.id?'flex':'none';activeStyle(exp,expanded===d.id);});}
+ const gp=tabs.gamepad;gpStatusEl=el('div','padding:7px 9px;border-radius:8px;background:#ffffff14');gp.append(gpStatusEl);dynamic(gp,()=>settings.gamepad.enabled?'✓ PS4 (ON)':'✕ PS4 (OFF)',()=>{settings.gamepad.enabled=!settings.gamepad.enabled;if(!settings.gamepad.enabled)clearGamepadInput();updateGamepadStatusUI();},()=>settings.gamepad.enabled);dynamic(gp,()=>settings.gamepad.hidePadWhenConnected?'✓ លាក់ Joystick ពេលភ្ជាប់ PS4':'✕ ទុក Joystick ពេលភ្ជាប់ PS4',()=>{settings.gamepad.hidePadWhenConnected=!settings.gamepad.hidePadWhenConnected;controllerPadOverride=null;});dynamic(gp,()=>isPadVisibleNow()?'🕹 បច្ចុប្បន្ន៖ បើក Pad':'🕹 បច្ចុប្បន្ន៖ បិទ Pad',togglePadQuick,isPadVisibleNow);dynamic(gp,()=>settings.gamepad.swapSticks?'ឆ្វេង = ផែនទី | ស្តាំ = ព្រួញ':'ឆ្វេង = ព្រួញ | ស្តាំ = ផែនទី',()=>settings.gamepad.swapSticks=!settings.gamepad.swapSticks);dynamic(gp,()=>settings.gamepad.autoHideTouch?'✓ លាក់ HUD ពេលភ្ជាប់ PS4':'✕ ទុក HUD ពេលភ្ជាប់ PS4',()=>settings.gamepad.autoHideTouch=!settings.gamepad.autoHideTouch);range(gp,'ល្បឿនព្រួញ',6,26,1,()=>settings.gamepad.cursorSpeed,v=>settings.gamepad.cursorSpeed=v);range(gp,'Deadzone',.08,.35,.02,()=>settings.gamepad.deadzone,v=>settings.gamepad.deadzone=v,pct);
+ const shop=tabs.shop;dynamic(shop,()=>calibrateGridMode?'✓ កំពុងបង្ហាញស៊ុមសារ៉េ':'📐 បង្ហាញស៊ុមសារ៉េលើបញ្ជីទិញ',()=>{calibrateGridMode=!calibrateGridMode;renderCalibGrid();},()=>calibrateGridMode);dynamic(shop,()=>settings.gamepad.r2HoldMode?'R2៖ ចុចជាប់ (Hold)':'R2៖ ចុចបើក/បិទ (Toggle)',()=>settings.gamepad.r2HoldMode=!settings.gamepad.r2HoldMode);for(const [name,k,min,max,step] of [['ទីតាំងពីលើ (Top Y)','topPx',80,420,2],['គម្លាតពីស្តាំ (Right X)','rightPx',0,120,1],['ទទឹង (Width)','cellW',36,95,1],['កម្ពស់ (Height)','cellH',30,80,1],['គម្លាតជួរ (Gap Y)','gapY',0,16,1],['ចំនួនជួរ (Rows)','rows',4,14,1]])range(shop,name,min,max,step,()=>settings.shopGrid[k],v=>{settings.shopGrid[k]=v;calibrateGridMode=true;renderCalibGrid();},v=>v+(k==='rows'?'':'px'));
+ for(const [k,t] of Object.entries(THEMES)){const b=mkBtn(t.name,()=>{settings.theme=k;changed();},'padding:9px;text-align:left');tabs.themes.append(b);updates.push(()=>{b.style.background=settings.theme===k?t.btnBg:'#ffffff0f';b.style.color=settings.theme===k?t.text:'#eee';b.style.borderColor=settings.theme===k?t.border:'#ffffff30';});}
+ const ih=row(insp),it=el('strong','font-size:12px');ih.append(it);const targetIds=()=>{if(!selectedEditId)return[];const d=defs.find(x=>x.id===selectedEditId);return settings.layoutMode==='group'?defs.filter(x=>x.group===d.group).map(x=>x.id):[selectedEditId];};ih.append(mkBtn('⇅',()=>{settings.inspectorAtTop=!settings.inspectorAtTop;changed();}),mkBtn('លាក់',()=>{targetIds().forEach(id=>getItemCfg(id).enabled=false);selectedEditId=null;changed();}),mkBtn('↺ ដើម',()=>{targetIds().forEach(id=>settings.items[id]=buildDefaultItems()[id]);changed();}),mkBtn('✕',()=>{selectedEditId=null;syncUI();}));range(insp,'ទំហំ',.55,1.85,.05,()=>selectedEditId?getItemCfg(selectedEditId).scale:1,v=>targetIds().forEach(id=>getItemCfg(id).scale=v),pct);range(insp,'ភាពច្បាស់',.15,1,.05,()=>selectedEditId?getEffOpacity(selectedEditId):settings.opacity,v=>targetIds().forEach(id=>getItemCfg(id).opacity=v),pct);
+ root.append(snap,rclickOverlay,calibOverlayEl,top,panel,insp,shopFrameEl,shopHintEl,gpCursorEl);
+ function syncUI(){const t=getTheme(),factor=getDeviceScaleFactor(),vis=settings.hudVisible;const px=Math.max(18,Math.round(28*factor));for(const {b,on} of tools){b.style.width=b.style.height=px+'px';b.style.fontSize=Math.round(px*.58)+'px';const svg=b.querySelector('svg');if(svg){svg.setAttribute('width',Math.round(px*.58));svg.setAttribute('height',Math.round(px*.58));}applyBtnStyle(b,on(),'normal');b.style.opacity=b===eye&&!vis?'.45':'.92';}top.style.gap=Math.max(2,Math.round(4*factor))+'px';snap.style.display=editMode&&settings.snapGrid?'block':'none';for(const b of [modePill,snapPill,donePill])b.style.display=editMode?'block':'none';modePill.textContent=settings.layoutMode==='group'?'📦 Group':'✋ Freedom';snapPill.textContent=settings.snapGrid?'🧲 Grid: ON':'🧲 Grid: OFF';const padPx=Math.max(66,Math.round(204*factor*settings.scale*getItemCfg('PAD').scale));pad.style.width=pad.style.height=padPx+'px';pad.style.display=isPadVisibleNow()?'block':'none';pad.style.opacity=editMode?Math.max(.55,getEffOpacity('PAD')):getEffOpacity('PAD');positionFreeItem(pad,'PAD',padPx,padPx);pad.style.outline=editMode?selectedEditId==='PAD'?'3px solid white':'2px dashed '+t.border:'none';joy.style.display=settings.padMode==='joystick'?'flex':'none';dpad.style.display=settings.padMode==='dpad'?'block':'none';joy.style.background=t.padBg;dpad.style.background=t.dpadBg;for(const p of [joy,dpad,knob,center])p.style.borderColor=t.border;knob.style.background=center.style.background=t.knobBg;for(const {m,p} of markers){m.style.color=t.text;m.style.fontSize=Math.max(9,Math.round(padPx*(p===joy?.085:.12)))+'px';}
+ const selected=defs.find(x=>x.id===selectedEditId);for(const {d,btn,icon,lbl,variant,isActive} of Object.values(freeBtnMap)){const c=getItemCfg(d.id),sz=Math.max(24,Math.round(d.baseSize*factor*settings.scale*c.scale));btn.style.display=vis&&c.enabled?'flex':'none';btn.style.width=btn.style.height=sz+'px';btn.style.opacity=editMode?Math.max(.55,getEffOpacity(d.id)):getEffOpacity(d.id);applyBtnStyle(btn,isActive(),variant);positionFreeItem(btn,d.id,sz,sz);if(d.type==='group')icon.style.fontSize=Math.max(11,Math.round(sz*.44))+'px';else{const has=!!(lbl&&settings.showLabels&&sz>=32),s=Math.max(12,Math.round(sz*(has?.43:.56))),svg=icon.querySelector('svg');svg.setAttribute('width',s);svg.setAttribute('height',s);if(lbl){lbl.style.display=has?'block':'none';lbl.style.fontSize=Math.max(6.5,Math.round(sz*.16))+'px';}}const sel=editMode&&(selectedEditId===d.id||settings.layoutMode==='group'&&selected?.group===d.group);btn.style.outline=editMode?sel?'3px solid white':'1px dashed '+t.border:'none';btn.style.zIndex=sel?'2147483646':'2147483645';}
+ insp.style.display=editMode&&selected?'flex':'none';insp.style.top=settings.inspectorAtTop?'50px':'auto';insp.style.bottom=settings.inspectorAtTop?'auto':'12px';it.textContent=selected?(settings.layoutMode==='group'?GROUP_NAMES[selected.group]:selected.name):'';for(const p of [panel,insp]){p.style.background=t.modalBg;p.style.borderColor=t.border;}modalTitle.style.color=it.style.color=t.text;themed.forEach(b=>activeStyle(b,false));for(const k in tabs){tabs[k].style.display=k===activeTab?'flex':'none';activeStyle(tabButtons[k],k===activeTab);}updates.forEach(f=>f());updateShopFramePosition();}
+ hudSyncFn=syncUI;(document.fullscreenElement||document.webkitFullscreenElement||document.body).append(root);syncUI();updateGamepadStatusUI();
+ window.addEventListener('blur',releaseTouch);document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseTouch();clearGamepadInput();}});
+}
+function keepAlive(){const ui=document.getElementById('cd-pro-hud'),host=document.fullscreenElement||document.webkitFullscreenElement||document.body;if(!ui)createHUD();else if(host&&ui.parentElement!==host)host.append(ui);}
+function boot(){createHUD();setInterval(keepAlive,1500);for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{keepAlive();hudSyncFn?.();});window.addEventListener('resize',()=>{hudSyncFn?.();if(calibrateGridMode)renderCalibGrid();});window.addEventListener('gamepadconnected',updateGamepadStatusUI);window.addEventListener('gamepaddisconnected',updateGamepadStatusUI);requestAnimationFrame(pollGamepad);}
+if(document.body)boot();else document.addEventListener('DOMContentLoaded',boot,{once:true});
+})();
 
-    function mountCodeUpdater(showFloatingBtn) {
-      const css = document.createElement("style");
-      css.textContent = `
-        #ra2-code-fab { position:fixed; top:10px; left:calc(50% + 46px); transform:translateX(-50%); pointer-events:auto; width:34px; height:34px; border-radius:50%; background:rgba(255,165,0,0.9); color:#000; border:1.5px solid #fff; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:bold; z-index:1000005; }
-        #ra2-code-modal { position:fixed; inset:0; background:rgba(0,0,0,0.78); z-index:1000006; display:none; align-items:center; justify-content:center; pointer-events:auto; font-family:-apple-system,sans-serif; }
-        #ra2-code-box { width:min(94vw,480px); background:#141722; color:#fff; border:1px solid rgba(255,255,255,0.22); border-radius:14px; padding:14px; }
-        .ra2-code-toolbar { display:flex; gap:6px; margin-bottom:8px; }
-        .ra2-code-toolbar button { flex:1; padding:7px 6px; border:none; border-radius:7px; font-weight:700; font-size:12px; color:#fff; background:#2d3548; }
-        .ra2-code-toolbar button:disabled { opacity:0.4; }
-        .ra2-code-toolbar button#ra2-code-clearall { background:#e17055; }
-        #ra2-code-input { width:100%; height:170px; box-sizing:border-box; background:#0b0d14; color:#00ffcc; border:1px solid #333c52; border-radius:8px; padding:8px; font-family:monospace; font-size:12px; }
-        .ra2-code-actions { display:flex; gap:8px; margin-top:10px; }
-        .ra2-code-actions button { flex:1; padding:9px; border:none; border-radius:8px; font-weight:700; color:#fff; }
-      `;
-      document.head.appendChild(css);
-
-      const modal = document.createElement("div");
-      modal.id = "ra2-code-modal";
-      modal.innerHTML = `
-        <div id="ra2-code-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong>⚡ Instant HUD Code Update</strong>
-            <button id="ra2-code-close" style="background:#2d3548;color:#fff;border:none;border-radius:6px;padding:4px 10px;">✕</button>
-          </div>
-          <div class="ra2-code-toolbar">
-            <button id="ra2-code-undo">↩️ Undo</button>
-            <button id="ra2-code-redo">↪️ Redo</button>
-            <button id="ra2-code-clearall">🗑️ Clear All</button>
-          </div>
-          <textarea id="ra2-code-input" placeholder="Paste JavaScript HUD code here..."></textarea>
-          <div class="ra2-code-actions">
-            <button id="ra2-code-save" style="background:#00b894;">Save & Reload</button>
-            <button id="ra2-code-clear" style="background:#d63031;">Reset Default</button>
-          </div>
-        </div>`;
-      document.body.appendChild(modal);
-
-      const input = modal.querySelector("#ra2-code-input");
-      const btnUndo = modal.querySelector("#ra2-code-undo");
-      const btnRedo = modal.querySelector("#ra2-code-redo");
-      const btnClearAll = modal.querySelector("#ra2-code-clearall");
-
-      let history = [];
-      let histIdx = -1;
-
-      function updateToolbar() {
-        btnUndo.disabled = histIdx <= 0;
-        btnRedo.disabled = histIdx >= history.length - 1;
-      }
-
-      function pushHistory(val) {
-        if (history[histIdx] === val) return;
-        history = history.slice(0, histIdx + 1);
-        history.push(val);
-        if (history.length > 30) history.shift();
-        histIdx = history.length - 1;
-        updateToolbar();
-      }
-
-      input.addEventListener("input", () => pushHistory(input.value));
-
-      btnUndo.onclick = () => {
-        if (histIdx > 0) {
-          histIdx--;
-          input.value = history[histIdx];
-          updateToolbar();
-        }
-      };
-
-      btnRedo.onclick = () => {
-        if (histIdx < history.length - 1) {
-          histIdx++;
-          input.value = history[histIdx];
-          updateToolbar();
-        }
-      };
-
-      btnClearAll.onclick = () => {
-        if (input.value !== "") {
-          input.value = "";
-          pushHistory("");
-        }
-        input.focus();
-      };
-
-      window.__RA2_OPEN_CODE_UPDATER__ = () => {
-        const current = localStorage.getItem(CUSTOM_CODE_KEY) || "";
-        input.value = current;
-        history = [current];
-        histIdx = 0;
-        updateToolbar();
-        modal.style.display = "flex";
-      };
-
-      modal.querySelector("#ra2-code-close").onclick = () => (modal.style.display = "none");
-      modal.querySelector("#ra2-code-save").onclick = () => {
-        const code = input.value.trim();
-        if (!code) localStorage.removeItem(CUSTOM_CODE_KEY);
-        else localStorage.setItem(CUSTOM_CODE_KEY, code);
-        location.reload();
-      };
-      modal.querySelector("#ra2-code-clear").onclick = () => {
-        localStorage.removeItem(CUSTOM_CODE_KEY);
-        location.reload();
-      };
-
-      if (showFloatingBtn) {
-        const fab = document.createElement("div");
-        fab.id = "ra2-code-fab";
-        fab.textContent = "⚡";
-        fab.onclick = () => window.__RA2_OPEN_CODE_UPDATER__();
-        document.body.appendChild(fab);
-      }
-    }
-
-    const savedCustomCode = localStorage.getItem(CUSTOM_CODE_KEY);
-    if (savedCustomCode && savedCustomCode.trim().length > 0) {
-      mountCodeUpdater(true);
-      try {
-        (new Function(savedCustomCode))();
-        return;
-      } catch (err) {
-        alert("Custom HUD Error: " + err.message);
-      }
-    } else {
-      mountCodeUpdater(false);
-    }
-
-    const DEFAULT_BUTTONS = {
-      movePad: { label: "🕹️", type: "pad", x: 10, y: 58, size: 120, opacity: 0.75, visible: true },
-      attack:  { label: "⚔️", key: "KeyA", code: 65, x: 80, y: 55, size: 54, opacity: 0.85, visible: true },
-      deploy:  { label: "🛡️", key: "KeyD", code: 68, x: 90, y: 55, size: 54, opacity: 0.85, visible: true },
-      guard:   { label: "👁️", key: "KeyG", code: 71, x: 80, y: 70, size: 50, opacity: 0.85, visible: true },
-      stop:    { label: "✋", key: "KeyS", code: 83, x: 90, y: 70, size: 50, opacity: 0.85, visible: true },
-      scatter: { label: "💨", key: "KeyX", code: 88, x: 70, y: 70, size: 50, opacity: 0.8, visible: true },
-      cancel:  { label: "❌", key: "Escape", code: 27, rightClick: true, x: 90, y: 84, size: 52, opacity: 0.85, visible: true },
-      sell:    { label: "💰", key: "KeyK", code: 75, x: 70, y: 84, size: 46, opacity: 0.8, visible: true },
-      repair:  { label: "🔧", key: "KeyL", code: 76, x: 80, y: 84, size: 46, opacity: 0.8, visible: true },
-      grp1:    { label: "1", group: 1, x: 26, y: 86, size: 40, opacity: 0.8, visible: true },
-      grp2:    { label: "2", group: 2, x: 33, y: 86, size: 40, opacity: 0.8, visible: true },
-      grp3:    { label: "3", group: 3, x: 40, y: 86, size: 40, opacity: 0.8, visible: true },
-      grp4:    { label: "4", group: 4, x: 47, y: 86, size: 40, opacity: 0.8, visible: true },
-      grp5:    { label: "5", group: 5, x: 54, y: 86, size: 40, opacity: 0.8, visible: true }
-    };
-
-    let config = (function () {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved && saved.buttons) {
-          return { padMode: saved.padMode || "joystick", buttons: Object.assign(clone(DEFAULT_BUTTONS), saved.buttons) };
-        }
-      } catch (e) {}
-      return { padMode: "joystick", buttons: clone(DEFAULT_BUTTONS) };
-    })();
-
-    let editMode = false;
-    const saveConfig = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
-
-    function sendKey(type, key, keyCode, ctrlKey) {
-      const target = document.querySelector("canvas") || document.body;
-      const ev = new KeyboardEvent(type, {
-        key: key.replace("Key", "").toLowerCase(), code: key, keyCode: keyCode, which: keyCode,
-        ctrlKey: !!ctrlKey, bubbles: true, cancelable: true
-      });
-      target.dispatchEvent(ev);
-      window.dispatchEvent(ev);
-    }
-
-    function tapKey(key, keyCode, ctrlKey) {
-      sendKey("keydown", key, keyCode, ctrlKey);
-      setTimeout(() => sendKey("keyup", key, keyCode, ctrlKey), 60);
-    }
-
-    function sendRightClick() {
-      const canvas = document.querySelector("canvas");
-      if (!canvas) return;
-      const r = canvas.getBoundingClientRect();
-      ["mousedown", "mouseup", "contextmenu"].forEach((t) => {
-        canvas.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, button: 2, buttons: 2, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
-      });
-    }
-
-    const style = document.createElement("style");
-    style.textContent = `
-      #ra2-hud-root { position:fixed; inset:0; pointer-events:none; z-index:999999; user-select:none; -webkit-user-select:none; touch-action:none; font-family:-apple-system,sans-serif; }
-      .ra2-btn { position:fixed; pointer-events:auto; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(20,24,34,0.8); color:#fff; border:2px solid rgba(255,255,255,0.35); font-weight:700; }
-      .ra2-btn:active { transform:scale(0.9); border-color:#ffcc00; }
-      .ra2-btn.editing, .ra2-pad.editing { border:2px dashed #00ffcc !important; }
-      .ra2-pad { position:fixed; pointer-events:auto; border-radius:50%; background:rgba(15,20,30,0.45); border:2px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center; }
-      .ra2-knob { width:44%; height:44%; border-radius:50%; background:rgba(255,255,255,0.65); pointer-events:none; }
-      .ra2-dpad-grid { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); width:100%; height:100%; gap:2px; padding:6px; box-sizing:border-box; }
-      .ra2-dpad-cell { display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.2); border-radius:8px; color:#fff; }
-      #ra2-gear { position:fixed; top:10px; left:50%; transform:translateX(-50%); pointer-events:auto; width:38px; height:38px; border-radius:50%; background:rgba(0,0,0,0.7); color:#fff; border:1.5px solid rgba(255,255,255,0.45); display:flex; align-items:center; justify-content:center; font-size:18px; z-index:1000001; }
-      #ra2-panel { position:fixed; top:56px; left:50%; transform:translateX(-50%); width:min(92vw,420px); max-height:75vh; overflow-y:auto; background:rgba(18,20,28,0.95); color:#fff; border-radius:14px; border:1px solid rgba(255,255,255,0.2); padding:14px; pointer-events:auto; display:none; z-index:1000002; }
-      .ra2-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:8px 0; font-size:13px; }
-      .ra2-pill { padding:6px 10px; border-radius:8px; border:none; background:#2d3548; color:#fff; font-weight:600; }
-      .ra2-pill.active { background:#00b894; }
-      .ra2-pill.warn { background:#e17055; }
-      .ra2-pill.danger { background:#d63031; }
-      .ra2-item-card { background:rgba(255,255,255,0.06); padding:8px; border-radius:8px; margin-bottom:8px; }
-    `;
-    document.head.appendChild(style);
-
-    const root = document.createElement("div");
-    root.id = "ra2-hud-root";
-    document.body.appendChild(root);
-
-    const gear = document.createElement("div");
-    gear.id = "ra2-gear";
-    gear.textContent = "⚙️";
-    root.appendChild(gear);
-
-    const panel = document.createElement("div");
-    panel.id = "ra2-panel";
-    root.appendChild(panel);
-
-    const hudLayer = document.createElement("div");
-    root.appendChild(hudLayer);
-
-    gear.onclick = () => {
-      const open = panel.style.display === "block";
-      panel.style.display = open ? "none" : "block";
-      if (!open) renderPanel();
-    };
-
-    const activeDirs = { up: false, down: false, left: false, right: false };
-    function setDir(dir, state) {
-      if (activeDirs[dir] === state) return;
-      activeDirs[dir] = state;
-      const map = { up: ["ArrowUp", 38], down: ["ArrowDown", 40], left: ["ArrowLeft", 37], right: ["ArrowRight", 39] };
-      sendKey(state ? "keydown" : "keyup", map[dir][0], map[dir][1]);
-    }
-
-    function renderHUD() {
-      hudLayer.innerHTML = "";
-      Object.entries(config.buttons).forEach(([id, b]) => {
-        if (!b.visible) return;
-        const el = document.createElement("div");
-        el.style.left = b.x + "%";
-        el.style.top = b.y + "%";
-        el.style.width = b.size + "px";
-        el.style.height = b.size + "px";
-        el.style.opacity = b.opacity;
-
-        if (b.type === "pad") {
-          el.className = "ra2-pad" + (editMode ? " editing" : "");
-          if (config.padMode === "joystick") {
-            const knob = document.createElement("div");
-            knob.className = "ra2-knob";
-            el.appendChild(knob);
-            let center = null;
-            el.addEventListener("touchstart", (e) => {
-              if (editMode) return;
-              e.preventDefault();
-              const r = el.getBoundingClientRect();
-              center = { x: r.left + r.width / 2, y: r.top + r.height / 2, max: r.width * 0.35 };
-            }, { passive: false });
-            el.addEventListener("touchmove", (e) => {
-              if (editMode || !center) return;
-              e.preventDefault();
-              const t = e.touches[0];
-              let dx = t.clientX - center.x, dy = t.clientY - center.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist > center.max) { dx = (dx / dist) * center.max; dy = (dy / dist) * center.max; }
-              knob.style.transform = `translate(${dx}px,${dy}px)`;
-              setDir("left", dx < -12); setDir("right", dx > 12); setDir("up", dy < -12); setDir("down", dy > 12);
-            }, { passive: false });
-            el.addEventListener("touchend", () => {
-              if (editMode) return;
-              center = null; knob.style.transform = "translate(0,0)";
-              ["up", "down", "left", "right"].forEach((d) => setDir(d, false));
-            });
-          } else {
-            const grid = document.createElement("div");
-            grid.className = "ra2-dpad-grid";
-            const arrows = { up: "▲", down: "▼", left: "◀", right: "▶" };
-            ["", "up", "", "left", "", "right", "", "down", ""].forEach((dir) => {
-              const c = document.createElement("div");
-              if (dir) {
-                c.className = "ra2-dpad-cell";
-                c.textContent = arrows[dir];
-                c.addEventListener("touchstart", (e) => { if (!editMode) { e.preventDefault(); setDir(dir, true); } }, { passive: false });
-                c.addEventListener("touchend", (e) => { if (!editMode) { e.preventDefault(); setDir(dir, false); } }, { passive: false });
-              }
-              grid.appendChild(c);
-            });
-            el.appendChild(grid);
-          }
-        } else {
-          el.className = "ra2-btn" + (editMode ? " editing" : "");
-          el.textContent = b.label;
-          el.style.fontSize = Math.max(12, Math.round(b.size * 0.38)) + "px";
-          let holdTimer = null, held = false;
-          el.addEventListener("touchstart", (e) => {
-            if (editMode) return;
-            e.preventDefault(); held = false;
-            if (b.group) {
-              holdTimer = setTimeout(() => { held = true; tapKey("Digit" + b.group, 48 + b.group, true); }, 450);
-            }
-          }, { passive: false });
-          el.addEventListener("touchend", (e) => {
-            if (editMode) return;
-            e.preventDefault();
-            if (holdTimer) clearTimeout(holdTimer);
-            if (b.group) { if (!held) tapKey("Digit" + b.group, 48 + b.group, false); }
-            else if (b.rightClick) { sendRightClick(); tapKey(b.key, b.code); }
-            else if (b.key) { tapKey(b.key, b.code); }
-          }, { passive: false });
-        }
-
-        if (editMode) {
-          let sx, sy, ox, oy;
-          el.addEventListener("touchstart", (e) => { e.preventDefault(); const t = e.touches[0]; sx = t.clientX; sy = t.clientY; ox = b.x; oy = b.y; }, { passive: false });
-          el.addEventListener("touchmove", (e) => {
-            e.preventDefault(); const t = e.touches[0];
-            b.x = Math.min(96, Math.max(0, ox + ((t.clientX - sx) / window.innerWidth) * 100));
-            b.y = Math.min(95, Math.max(0, oy + ((t.clientY - sy) / window.innerHeight) * 100));
-            el.style.left = b.x + "%"; el.style.top = b.y + "%";
-          }, { passive: false });
-          el.addEventListener("touchend", saveConfig);
-        }
-        hudLayer.appendChild(el);
-      });
-    }
-
-    function renderPanel() {
-      panel.innerHTML = `
-        <div class="ra2-row"><strong>HUD v3.0 Settings</strong><button class="ra2-pill" id="ra2-close">✕</button></div>
-        <div class="ra2-row"><span>Instant Update:</span><button class="ra2-pill warn" id="open-code-updater">⚡ Paste Custom Code</button></div>
-        <div class="ra2-row"><span>Move Pad:</span><div>
-          <button class="ra2-pill ${config.padMode === "joystick" ? "active" : ""}" id="mode-joy">Joystick</button>
-          <button class="ra2-pill ${config.padMode === "dpad" ? "active" : ""}" id="mode-dpad">D-Pad</button>
-        </div></div>
-        <div class="ra2-row"><span>Layout:</span><div>
-          <button class="ra2-pill ${editMode ? "active" : ""}" id="toggle-edit">${editMode ? "Done" : "Move Buttons"}</button>
-          <button class="ra2-pill danger" id="reset-hud">Reset</button>
-        </div></div>
-        <div id="ra2-btn-list"></div>`;
-
-      panel.querySelector("#ra2-close").onclick = () => (panel.style.display = "none");
-      panel.querySelector("#open-code-updater").onclick = () => { panel.style.display = "none"; window.__RA2_OPEN_CODE_UPDATER__(); };
-      panel.querySelector("#mode-joy").onclick = () => { config.padMode = "joystick"; saveConfig(); renderHUD(); renderPanel(); };
-      panel.querySelector("#mode-dpad").onclick = () => { config.padMode = "dpad"; saveConfig(); renderHUD(); renderPanel(); };
-      panel.querySelector("#toggle-edit").onclick = () => { editMode = !editMode; renderHUD(); renderPanel(); };
-      panel.querySelector("#reset-hud").onclick = () => { config = { padMode: "joystick", buttons: clone(DEFAULT_BUTTONS) }; saveConfig(); renderHUD(); renderPanel(); };
-
-      const list = panel.querySelector("#ra2-btn-list");
-      Object.entries(config.buttons).forEach(([id, b]) => {
-        const card = document.createElement("div");
-        card.className = "ra2-item-card";
-        card.innerHTML = `
-          <div class="ra2-row"><strong>${id.toUpperCase()} (${b.label})</strong><label><input type="checkbox" ${b.visible ? "checked" : ""}> Show</label></div>
-          <div class="ra2-row">
-            <span>Icon: <input type="text" value="${b.label}" style="width:38px;text-align:center;background:#111;color:#fff;border:1px solid #444;"></span>
-            <span>Size: <input type="range" min="32" max="150" value="${b.size}" style="width:75px;"></span>
-            <span>Op: <input type="range" min="20" max="100" value="${Math.round(b.opacity * 100)}" style="width:60px;"></span>
-          </div>`;
-        const [chk, txt, rngSize, rngOp] = card.querySelectorAll("input");
-        chk.onchange = () => { b.visible = chk.checked; saveConfig(); renderHUD(); };
-        txt.onchange = () => { b.label = txt.value || b.label; saveConfig(); renderHUD(); };
-        rngSize.oninput = () => { b.size = Number(rngSize.value); saveConfig(); renderHUD(); };
-        rngOp.oninput = () => { b.opacity = Number(rngOp.value) / 100; saveConfig(); renderHUD(); };
-        list.appendChild(card);
-      });
-    }
-
-    renderHUD();
-  } catch (err) {
-    var d = document.createElement("div");
-    d.style.cssText = "position:fixed;bottom:10px;left:10px;right:10px;z-index:9999999;background:orange;color:#000;padding:10px;border-radius:8px;font-size:13px;";
-    d.textContent = "HUD Runtime Error: " + err.message;
-    document.body.appendChild(d);
   }
+
+  function boot() {
+    const css = document.createElement('style');
+    css.textContent = `
+      #cd92-fab,#cd92-modal,#cd92-modal *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Khmer Sangam MN',sans-serif}
+      #cd92-fab{position:fixed;top:2.96%;left:52.21%;transform:translate(-50%,-50%);width:var(--cd92-size,28px);height:var(--cd92-size,28px);border-radius:50%;border:1px solid #ffe5a1;background:radial-gradient(circle at 35% 30%,#ffc43a,#a86a00);color:white;font-size:var(--cd92-font,15px);font-weight:900;z-index:2147483647;pointer-events:auto;touch-action:manipulation;padding:0;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+      #cd92-modal{position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.79);display:flex;align-items:center;justify-content:center;pointer-events:auto;color:#ffe8ae;font-size:13px}
+      #cd92-modal[hidden]{display:none!important}
+      #cd92-box{width:min(94vw,580px);max-height:94vh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#241010;border:1px solid #d7af34;border-radius:12px;padding:12px;user-select:text;-webkit-user-select:text}
+      #cd92-box .cd92-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:7px 0;flex-wrap:wrap}
+      #cd92-box button{background:#672525;color:#ffe8ae;border:1px solid #b38e32;border-radius:7px;padding:7px 10px;font-size:12px;font-weight:700;touch-action:manipulation}
+      #cd92-box button:disabled{opacity:.4}
+      #cd92-box button[data-action=save]{background:#176642;color:white;border-color:#69f0ae}
+      #cd92-box button[data-action=reset]{background:#8e2525;color:white}
+      #cd92-input{display:block;width:100%;height:clamp(72px,35vh,250px);resize:vertical;background:#100909;color:#f9e2a2;border:1px solid #806224;border-radius:6px;padding:8px;font:12px monospace!important;user-select:text;-webkit-user-select:text;touch-action:pan-y;-webkit-touch-callout:default}
+      #cd92-status{font-size:12px;min-height:1em;white-space:pre-wrap;overflow-wrap:anywhere}
+      #cd92-note{font-size:11px;color:#d9c49b;line-height:1.4}
+    `;
+    (document.head || document.documentElement).append(css);
+    const fab = document.createElement('button');
+    fab.id = 'cd92-fab'; fab.type = 'button'; fab.textContent = '⚡';
+    fab.setAttribute('aria-label','Instant HUD Code Update');
+    const modal = document.createElement('div');
+    modal.id = 'cd92-modal'; modal.hidden = true;
+    modal.innerHTML = `<div id="cd92-box" role="dialog" aria-modal="true" aria-label="Instant HUD Code Update">
+      <div class="cd92-row"><strong>⚡ HUD v9.2 — Instant Code Update</strong><button type="button" data-action="close">✕</button></div>
+      <div id="cd92-note">Paste trusted JavaScript only. Reset Default restores the built-in v9.2 HUD without clearing its controller or layout settings.</div>
+      <div class="cd92-row"><button type="button" data-action="undo">↶ Undo</button><button type="button" data-action="redo">↷ Redo</button><button type="button" data-action="clear">Clear All</button></div>
+      <textarea id="cd92-input" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Paste your full HUD JavaScript here..."></textarea>
+      <div id="cd92-status" role="status"></div>
+      <div class="cd92-row"><button type="button" data-action="save">Save &amp; Reload</button><button type="button" data-action="reset">Reset Default</button></div>
+      <div class="cd92-row"><button type="button" data-action="recover" hidden>Recover Failed Code</button></div>
+    </div>`;
+    const input = modal.querySelector('textarea');
+    const status = modal.querySelector('#cd92-status');
+    const btn = name => modal.querySelector('[data-action="'+name+'"]');
+    let history = [], index = 0, bootError = '';
+    const read = key => { try { return localStorage.getItem(key) || ''; } catch (_) { return ''; } };
+    function syncHistory(){btn('undo').disabled=index<=0;btn('redo').disabled=index>=history.length-1;}
+    function push(){if(history[index]===input.value)return;history=history.slice(0,index+1);history.push(input.value);if(history.length>30)history.shift();index=history.length-1;syncHistory();}
+    function open(){input.value=read(CUSTOM_KEY);history=[input.value];index=0;syncHistory();btn('recover').hidden=!read(FAILED_KEY);status.textContent=bootError || (input.value?'Custom code is active.':'Built-in HUD v9.2 is active.');modal.hidden=false;}
+    function close(){modal.hidden=true;input.blur();}
+    fab.onclick=open;
+    input.addEventListener('input',push);
+    btn('undo').onclick=()=>{if(index>0){input.value=history[--index];syncHistory();}};
+    btn('redo').onclick=()=>{if(index<history.length-1){input.value=history[++index];syncHistory();}};
+    btn('clear').onclick=()=>{input.value='';push();input.focus();};
+    btn('close').onclick=close;
+    btn('recover').onclick=()=>{input.value=read(FAILED_KEY);push();status.textContent='Failed code recovered in editor; it is not active.';};
+    for(const event of ['keydown','keyup','keypress','pointerdown','pointerup','click','touchstart','touchend','contextmenu'])modal.addEventListener(event,e=>e.stopPropagation());
+    btn('save').onclick=()=>{
+      try{
+        const code=input.value.trim();
+        if(code){
+          // A complete base package belongs in GitHub, not in its own override slot.
+          if(code.includes('__CD_HUD_BASE_V92__'))throw new Error('This is the v9.2 base package. Use Reset Default, or paste a standalone HUD script.');
+          new Function(code); // Parse before storing. Runtime errors are handled at boot.
+          localStorage.setItem(CUSTOM_KEY,code);
+        }else localStorage.removeItem(CUSTOM_KEY);
+        localStorage.removeItem(ERROR_KEY);location.reload();
+      }catch(e){status.textContent='Cannot save: '+e.message;}
+    };
+    btn('reset').onclick=()=>{
+      try{localStorage.removeItem(CUSTOM_KEY);localStorage.removeItem(ERROR_KEY);location.reload();}
+      catch(e){status.textContent='Cannot reset: '+e.message;}
+    };
+    function resize(){const s=Math.min(innerWidth/1536,innerHeight/710);fab.style.setProperty('--cd92-size',Math.max(18,Math.round(28*s))+'px');fab.style.setProperty('--cd92-font',Math.max(10,Math.round(15*s))+'px');}
+    function mount(){
+      const host=document.fullscreenElement||document.webkitFullscreenElement||document.body;
+      if(!host)return;
+      if(fab.parentNode!==host)host.append(fab);
+      if(modal.parentNode!==host)host.append(modal);
+      // Keep the updater above HUD nodes after reparenting or a custom HUD rebuild.
+      if(host.lastElementChild!==modal){host.append(fab,modal);}
+      resize();
+    }
+    function expose(){window.__CD_OPEN_CODE_UPDATER__=open;window.__RA2_OPEN_CODE_UPDATER__=open;}
+    bootError=read(ERROR_KEY);
+    const custom=read(CUSTOM_KEY);
+    if(custom.trim()){
+      try{
+        if(custom.includes('__CD_HUD_BASE_V92__'))throw new Error('A base package cannot be loaded as its own override.');
+        new Function(custom)();
+      }catch(e){
+        // Reload before starting default HUD: a faulty override might have mounted partial UI or listeners.
+        bootError='Custom HUD failed: '+e.message+' — built-in HUD restored. Failed code can be recovered in the editor.';
+        try{localStorage.setItem(FAILED_KEY,custom);localStorage.setItem(ERROR_KEY,bootError);localStorage.removeItem(CUSTOM_KEY);location.reload();return;}
+        catch(_){bootError='Custom HUD failed: '+e.message+'. Reset Default and reload to recover.';mount();expose();open();return;}
+      }
+    }else{
+      try{defaultHUD();}catch(e){bootError='Built-in HUD error: '+e.message;}
+    }
+    mount();expose();
+    // Support old v3 hosts that already mount their own lightning shortcut.
+    const legacyFab=document.getElementById('ra2-code-fab');if(legacyFab)legacyFab.style.display='none';
+    for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>setTimeout(mount,0));
+    window.addEventListener('resize',resize);
+    setInterval(mount,1500);
+    if(bootError)open();
+  }
+  if(document.body)boot();else document.addEventListener('DOMContentLoaded',boot,{once:true});
 })();
