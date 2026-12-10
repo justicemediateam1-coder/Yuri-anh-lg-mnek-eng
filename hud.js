@@ -11,9 +11,13 @@
       const css = document.createElement("style");
       css.textContent = `
         #ra2-code-fab { position:fixed; top:10px; left:calc(50% + 46px); transform:translateX(-50%); pointer-events:auto; width:34px; height:34px; border-radius:50%; background:rgba(255,165,0,0.9); color:#000; border:1.5px solid #fff; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:bold; z-index:1000005; }
-        #ra2-code-modal { position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1000006; display:none; align-items:center; justify-content:center; pointer-events:auto; font-family:-apple-system,sans-serif; }
-        #ra2-code-box { width:min(92vw,460px); background:#141722; color:#fff; border:1px solid rgba(255,255,255,0.22); border-radius:14px; padding:14px; }
-        #ra2-code-input { width:100%; height:160px; box-sizing:border-box; background:#0b0d14; color:#00ffcc; border:1px solid #333c52; border-radius:8px; padding:8px; font-family:monospace; font-size:12px; }
+        #ra2-code-modal { position:fixed; inset:0; background:rgba(0,0,0,0.78); z-index:1000006; display:none; align-items:center; justify-content:center; pointer-events:auto; font-family:-apple-system,sans-serif; }
+        #ra2-code-box { width:min(94vw,480px); background:#141722; color:#fff; border:1px solid rgba(255,255,255,0.22); border-radius:14px; padding:14px; }
+        .ra2-code-toolbar { display:flex; gap:6px; margin-bottom:8px; }
+        .ra2-code-toolbar button { flex:1; padding:7px 6px; border:none; border-radius:7px; font-weight:700; font-size:12px; color:#fff; background:#2d3548; }
+        .ra2-code-toolbar button:disabled { opacity:0.4; }
+        .ra2-code-toolbar button#ra2-code-clearall { background:#e17055; }
+        #ra2-code-input { width:100%; height:170px; box-sizing:border-box; background:#0b0d14; color:#00ffcc; border:1px solid #333c52; border-radius:8px; padding:8px; font-family:monospace; font-size:12px; }
         .ra2-code-actions { display:flex; gap:8px; margin-top:10px; }
         .ra2-code-actions button { flex:1; padding:9px; border:none; border-radius:8px; font-weight:700; color:#fff; }
       `;
@@ -23,9 +27,14 @@
       modal.id = "ra2-code-modal";
       modal.innerHTML = `
         <div id="ra2-code-box">
-          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <strong>⚡ Instant HUD Code Update</strong>
             <button id="ra2-code-close" style="background:#2d3548;color:#fff;border:none;border-radius:6px;padding:4px 10px;">✕</button>
+          </div>
+          <div class="ra2-code-toolbar">
+            <button id="ra2-code-undo">↩️ Undo</button>
+            <button id="ra2-code-redo">↪️ Redo</button>
+            <button id="ra2-code-clearall">🗑️ Clear All</button>
           </div>
           <textarea id="ra2-code-input" placeholder="Paste JavaScript HUD code here..."></textarea>
           <div class="ra2-code-actions">
@@ -36,10 +45,62 @@
       document.body.appendChild(modal);
 
       const input = modal.querySelector("#ra2-code-input");
+      const btnUndo = modal.querySelector("#ra2-code-undo");
+      const btnRedo = modal.querySelector("#ra2-code-redo");
+      const btnClearAll = modal.querySelector("#ra2-code-clearall");
+
+      let history = [];
+      let histIdx = -1;
+
+      function updateToolbar() {
+        btnUndo.disabled = histIdx <= 0;
+        btnRedo.disabled = histIdx >= history.length - 1;
+      }
+
+      function pushHistory(val) {
+        if (history[histIdx] === val) return;
+        history = history.slice(0, histIdx + 1);
+        history.push(val);
+        if (history.length > 30) history.shift();
+        histIdx = history.length - 1;
+        updateToolbar();
+      }
+
+      input.addEventListener("input", () => pushHistory(input.value));
+
+      btnUndo.onclick = () => {
+        if (histIdx > 0) {
+          histIdx--;
+          input.value = history[histIdx];
+          updateToolbar();
+        }
+      };
+
+      btnRedo.onclick = () => {
+        if (histIdx < history.length - 1) {
+          histIdx++;
+          input.value = history[histIdx];
+          updateToolbar();
+        }
+      };
+
+      btnClearAll.onclick = () => {
+        if (input.value !== "") {
+          input.value = "";
+          pushHistory("");
+        }
+        input.focus();
+      };
+
       window.__RA2_OPEN_CODE_UPDATER__ = () => {
-        input.value = localStorage.getItem(CUSTOM_CODE_KEY) || "";
+        const current = localStorage.getItem(CUSTOM_CODE_KEY) || "";
+        input.value = current;
+        history = [current];
+        histIdx = 0;
+        updateToolbar();
         modal.style.display = "flex";
       };
+
       modal.querySelector("#ra2-code-close").onclick = () => (modal.style.display = "none");
       modal.querySelector("#ra2-code-save").onclick = () => {
         const code = input.value.trim();
